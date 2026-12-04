@@ -374,6 +374,8 @@ def test_b06_positive_cycle_infeasible_and_no_forbidden_legal_entity_strings():
         ROOT / "LICENSE",
         ROOT / "LICENSE-DOCS",
         ROOT / "CITATION.cff",
+        ROOT / ".zenodo.json",
+        ROOT / "NOTICE",
         ROOT / "formalization.yaml",
         ROOT / "repo.yaml",
         ROOT / "CLAIMS.md",
@@ -415,4 +417,19 @@ def test_b13_mutation_kills_corrupted_operators():
         for x in range(4) for y in range(4) for z in range(4)
     )
     assert ld_holds is False, "Mutant 3 (corrupted rack table) MUST be killed by left self-distributivity!"
+
+
+def test_b08_rfc3161_and_bitcoin_ots_timestamps_verified():
+    """Verify DigiCert RFC 3161 (.tsr) and 3-calendar Bitcoin OTS (.ots) proofs + 1-byte tamper rejection."""
+    import subprocess, sys
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "stamp_timestamps.py"), "--verify", "--negative-test"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Timestamp verification failed: {proc.stdout}\n{proc.stderr}"
+    assert "NEGATIVE_TAMPER_PASS" in proc.stdout
+
 

@@ -1,0 +1,43 @@
+{
+  "title": "Beyond Circles in Circles: Tropical Parent-State Dominance, Quadirectional Topological Hinge Conduits, and Quandle-Braided Synthetic-Dimension Quantum Transport",
+  "description": "Zero-Mathlib, zero-Classical.choice Lean 4.35.0 six-kernel constructive formalization (88 verified theorems, 54 audited declarations strictly within [propext, Quot.sound], 10 zero-axiom) and eight-engine polyglot verification (Zig 0.17.1, safe Rust 1.94.1, ISO C11, x86-64 GNU Assembly, static C++23, native Eshkol LLVM, vendored MIT Tsotchke Moonlab WASM v1.2.1, vendored MIT Tsotchke QGTL) resolving multistep tropical parent-state dominance for equal-circle packing and establishing a monolithic non-circular Quadirectional Topological Hinge Conduit paradigm. Status: Preprint — Not peer reviewed.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "orcid": "0009-0006-8168-9648",
+      "affiliation": "Independent Researcher, Spokane, WA, USA"
+    }
+  ],
+  "keywords": [
+    "circle packing",
+    "max-plus tropical closure",
+    "parent-state dominance",
+    "higher-order topological insulators",
+    "Benalcazar-Bernevig-Hughes quadrupole",
+    "racks and quandles",
+    "Yang-Baxter equation",
+    "synthetic dimensions",
+    "Polya conjecture",
+    "Lean 4 formal verification",
+    "six-kernel verification",
+    "Moonlab WebAssembly",
+    "quantum geometric tensor"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/quadirectional-topological-conduit",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://0thernes.github.io/quadirectional-topological-conduit/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -13,8 +13,8 @@
 - [REPLICATION.md](REPLICATION.md) — Full clean-machine replication manual
 - [CHANGELOG.md](CHANGELOG.md) · [ERRATA.md](ERRATA.md) · [ROADMAP.md](ROADMAP.md) · [VERSION](VERSION)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [SUPPORT.md](SUPPORT.md)
-- [LICENSE](LICENSE) (Apache-2.0) · [LICENSE-DOCS](LICENSE-DOCS) (CC-BY-4.0) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [CITATION.cff](CITATION.cff)
-- [repo.yaml](repo.yaml) · [repo-standard.schema.json](repo-standard.schema.json) · [formalization.yaml](formalization.yaml) · [MANIFEST.sha256](MANIFEST.sha256)
+- [LICENSE](LICENSE) (Apache-2.0) · [LICENSE-DOCS](LICENSE-DOCS) (CC-BY-4.0) · [NOTICE](NOTICE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [CITATION.cff](CITATION.cff) · [.zenodo.json](.zenodo.json) · [UPGRADING.md](UPGRADING.md) · [Dockerfile](Dockerfile)
+- [repo.yaml](repo.yaml) · [repo-standard.schema.json](repo-standard.schema.json) · [formalization.yaml](formalization.yaml) · [MANIFEST.sha256](MANIFEST.sha256) · `data/MANIFEST.sha256.{tsr,ots}` · `dist/MANIFEST.sha256.{tsr,ots}`
 - [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt)
 
 ## 2. Lean 4.35.0 Formalization (`lean/`)
@@ -43,4 +43,5 @@
 - `data/*.json` & `data/eshkol_autodiff.txt` · `dist/AXIOMS.txt` · `dist/six_kernel_report.json` · `dist/repo_audit.{json,md}`
 - `scripts/`: `verify_lean_six_kernels.py`, `check_readme_axioms.py`, `verify_citations.py`, `generate_figures.py`, `verify_hashes.py`, `export_i_drive_bundles.py`, `Audit-Repo.ps1`, `audit-repo.sh`, `dev.ps1`, `dev.sh`
 - [tests/test_quad_conduit_suite.py](tests/test_quad_conduit_suite.py) · [examples/quickstart_demo.py](examples/quickstart_demo.py)
-- `docs/`: `architecture.md`, `benchmarks.md`, `build-standard.md`, `configuration.md`, `faq-glossary.md`, `operations.md`, `run-log.md`, `threat-model.md`, `adr/0001..0004.md`, `reviews/HARDENING_CYCLE_1..3.md`, `reviews/TEN_PASS_REVIEW.md`
+- `docs/`: `architecture.md`, `benchmarks.md`, `build-standard.md`, `configuration.md`, `faq.md`, `glossary.md`, `faq-glossary.md`, `operations.md`, `run-log.md`, `threat-model.md`, `LITERATURE_SEARCH.md`, `EXPORT_CONTROL_SCREEN.md`, `PROVENANCE_LOG.md`, `VENUE_DISCLOSURES.md`, `adr/0001..0004.md`, `reviews/HARDENING_CYCLE_1..3.md`, `reviews/TEN_PASS_REVIEW.md`
+- `site/`: `index.html`, `blueprint/index.html` (GitHub Pages Observatory & Blueprint)

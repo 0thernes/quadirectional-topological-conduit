@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **100.0%** · Completion **98.6%** · Core complete **97.0%** · pass 72, partial 1, fail 0, n/a 17, unknown 0
+Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 74, partial 0, fail 0, n/a 16, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Structure **100.0%** · Completion **98.6%** · Core complete **97.0%** · pass 
 | pass | A16 | core | SECURITY.md | found: SECURITY.md |
 | pass | A17 | recommended | SUPPORT.md | found: SUPPORT.md |
 | pass | A18 | recommended | Issue templates | issue forms present, no PR template |
-| partial | A19 | core | About description and topics | declared partial in repo.yaml |
+| pass | A19 | core | About description and topics | declared done in repo.yaml |
 | pass | A20 | recommended | docs/ folder | found: docs/architecture.md |
 | pass | A21 | recommended | Architecture Decision Records | found: docs/adr/0001-zero-mathlib-constructive-lean.md |
 | pass | A22 | advanced | CITATION.cff | found: CITATION.cff |
@@ -30,6 +30,7 @@ Structure **100.0%** · Completion **98.6%** · Core complete **97.0%** · pass 
 | pass | A24 | core | No secrets, build output or huge files committed | no big files, build output, .env or obvious secrets |
 | pass | A25 | recommended | Cross-platform CI | matched in .github/workflows/ci.yml |
 | pass | A26 | recommended | Social preview image | found: docs/media/social-preview.png |
+| pass | A27 | advanced | Pages demo or docs site | matched in .github/workflows/pages.yml |
 | pass | A29 | recommended | ROADMAP.md | found: ROADMAP.md |
 | pass | A30 | recommended | Labels for the finding classes | matched in .github/labels.tsv |
 | pass | A31 | core | Task runner with one-word commands | found: justfile |

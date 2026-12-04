@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean 4.35.0 Blueprint — Quadirectional Topological Conduit</title>
+<style>
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0f172a; color:#e2e8f0; line-height:1.55; }
+  .wrap { max-width:980px; margin:2rem auto; padding:0 1.25rem; }
+  h1, h2 { color:#fff; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:0.9rem; }
+  th, td { border:1px solid #334155; padding:0.55rem 0.7rem; text-align:left; }
+  th { background:#1e293b; color:#56b4e9; }
+  code { background:#1e293b; padding:0.12rem 0.35rem; border-radius:4px; color:#6ee7b7; font-size:0.86em; }
+  .ok { color:#6ee7b7; font-weight:700; }
+  a { color:#56b4e9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../index.html">&larr; Back to Observatory</a></p>
+  <h1>Lean 4.35.0 Formalization Blueprint (<code>QuadConduit</code>)</h1>
+  <p>Every node below corresponds 1-to-1 with <code>blueprint/src/content.tex</code>, <code>lean/STATEMENT_FIDELITY.md</code>, and <code>dist/AXIOMS.txt</code>. All 88 theorems (54 audited declarations: 10 zero-axiom, 44 in <code>[propext, Quot.sound]</code>, <strong>0 Classical.choice</strong>) are accepted by <strong>6/6 independent kernels</strong> (<code>lean</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-leche --verified</code>, <code>con-ron --verified</code>, <code>nanoda_bin</code>).</p>
+  <table>
+    <thead><tr><th>Module</th><th>Headline Lean Declarations</th><th>Axioms</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>TropicalDominance.lean</code></td><td><code>tropical_feasibility_iff_diag_nonpos</code>, <code>oneStep_insertion_feasible_iff</code>, <code>multistep_same_radius_dominance_all_k</code>, <code>cross_radius_dominance_refutation</code>, <code>universal_multiradius_dominance</code>, <code>gauge_shift_invariance</code></td><td><code>[propext, Quot.sound]</code></td><td class="ok">LEANOK (6/6)</td></tr>
+      <tr><td><code>PackingAndPolya.lean</code></td><td><code>thue_hexagonal_ceiling_rational_bound</code>, <code>finite_circle_packing_deficits</code>, <code>polya_square_cell_inside_quarter_disk</code>, <code>polya_unit_cells_disjoint</code>, <code>polya_square_exact_all_up_to_300</code>, <code>noncircular_rect_splits_pmd_degeneracy</code>, <code>skin_depth_area_collapse</code></td><td><code>[]</code> / <code>[propext, Quot.sound]</code></td><td class="ok">LEANOK (6/6)</td></tr>
+      <tr><td><code>BBHQuadrupole.lean</code></td><td><code>bbh_clifford_hermitian_and_anticomm</code>, <code>bbh_chiral_anticommutation</code>, <code>bbh_hamiltonian_sq_exact</code>, <code>bbh_bulk_gap_lower_bound</code>, <code>bbh_exact_corner_hinge_zero_mode</code>, <code>bbh_exponential_beats_algebraic_all_N</code>, <code>quadirectional_scattering_unitary_zero_backscatter</code></td><td><code>[propext]</code> / <code>[propext, Quot.sound]</code></td><td class="ok">LEANOK (6/6)</td></tr>
+      <tr><td><code>RackKinkOrbit.lean</code></td><td><code>rack_kink_left_translation_eq</code>, <code>rack_kink_is_automorphism</code>, <code>kink_orbit_fibre_is_subrack</code>, <code>naive_rack_fibre_not_subrack</code>, <code>braid_word_zero_interorbit_leakage</code>, <code>bcnw_q57_sharpness_2_eq_1_plus_1</code>, <code>derived_rack_depth_separates_from_mpl</code></td><td><code>[]</code> / <code>[propext, Quot.sound]</code></td><td class="ok">LEANOK (6/6)</td></tr>
+      <tr><td><code>SyntheticCapacity.lean</code></td><td><code>synthetic_conduit_beats_circular_cable</code>, <code>lovasz_c5_zero_error_superadditivity</code>, <code>bsst_depolarizing_quadratic_advantage</code>, <code>bsst_quadirectional_and_4qubit_boosts</code></td><td><code>[]</code> / <code>[propext, Quot.sound]</code></td><td class="ok">LEANOK (6/6)</td></tr>
+      <tr><td><code>Challenge.lean</code> / <code>Solution.lean</code></td><td>11 Palomar contract targets + 4 <code>NonVacuity</code> + 6 <code>AdversarialTests</code></td><td><code>[]</code> / <code>[propext, Quot.sound]</code></td><td class="ok">LEANOK (6/6)</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

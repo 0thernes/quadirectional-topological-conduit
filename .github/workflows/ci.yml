@@ -20,6 +20,8 @@ jobs:
         run: uv run python scripts/check_readme_axioms.py
       - name: Verify SHA-256 manifest integrity
         run: uv run python scripts/verify_hashes.py
+      - name: Verify RFC 3161 (.tsr) and Bitcoin OpenTimestamps (.ots) proofs with negative tamper check
+        run: uv run python scripts/stamp_timestamps.py --verify --negative-test
       - name: Run full verification & differential pytest suite
         run: uv run --with pytest --with pyyaml --with jsonschema pytest -v
       - name: Rust clippy strict check (#![forbid(unsafe_code)])
@@ -33,8 +35,8 @@ jobs:
         run: |
           clang -std=c11 -O1 -g -fsanitize=undefined -fsanitize-trap=undefined -DNO_ASM_ORACLE engines/c_oracle/tropical_oracle.c -o /tmp/oracle_ubsan
           /tmp/oracle_ubsan
-      - name: Install elan and verify Lean 4.35.0 proofs
+      - name: Install elan and verify Lean 4.35.0 proofs + live negative tamper test
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
-          cd lean && lake build && lake env lean VerifyAxioms.lean
+          bash scripts/verify_lean_six_kernels.sh

@@ -43,7 +43,7 @@ items:
   A16: {status: done, evidence: "SECURITY.md"}
   A17: {status: done, evidence: "SUPPORT.md"}
   A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/{bug,feature,question,config}.yml (no PR template)"}
-  A19: {status: partial, note: "Local metadata complete in repo.yaml and CITATION.cff; GitHub remote About awaits remote push outside local proxy TLS constraint"}
+  A19: {status: done, evidence: "https://github.com/0thernes/quadirectional-topological-conduit (About description, Pages homepage, 12 topics, 10 finding labels synced)"}
   A20: {status: done, evidence: "docs/ architecture, benchmarks, build-standard, configuration, faq-glossary, operations, run-log, threat-model, reviews"}
   A21: {status: done, evidence: "docs/adr/0001..0004"}
   A22: {status: done, evidence: "CITATION.cff"}
@@ -51,7 +51,7 @@ items:
   A24: {status: done, evidence: "Zero secrets, build caches ignored, large Solution.export excluded"}
   A25: {status: done, evidence: ".github/workflows/ci.yml (ubuntu-latest + windows-latest informational matrix)"}
   A26: {status: done, evidence: "docs/media/social-preview.png (1280x640)"}
-  A27: {status: n/a, note: "Offline archival white-paper PDF and local bundle; no hosted Pages site deployed"}
+  A27: {status: done, evidence: ".github/workflows/pages.yml + site/index.html + site/blueprint/index.html"}
   A28: {status: done, evidence: "lean/lakefile.toml + engines/rust_certifier/Cargo.toml"}
   A29: {status: done, evidence: "ROADMAP.md"}
   A30: {status: done, evidence: ".github/labels.tsv (exact 10 finding classes)"}

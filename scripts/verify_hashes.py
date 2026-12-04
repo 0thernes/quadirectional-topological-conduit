@@ -71,7 +71,7 @@ def write_manifest() -> None:
     MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
     data_files = sorted(
         p for p in (ROOT / "data").iterdir()
-        if p.is_file() and p.name != "MANIFEST.sha256"
+        if p.is_file() and p.name not in ("MANIFEST.sha256", "MANIFEST.sha256.tsr", "MANIFEST.sha256.ots")
     )
     data_lines = [f"{sha256_file(p)}  {p.name}" for p in data_files]
     DATA_MANIFEST.write_text("\n".join(data_lines) + "\n", encoding="utf-8")
