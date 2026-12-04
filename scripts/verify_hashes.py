@@ -68,14 +68,14 @@ def collect_files() -> list[Path]:
 def write_manifest() -> None:
     files = collect_files()
     lines = [f"{sha256_file(p)}  {p.relative_to(ROOT).as_posix()}" for p in files]
-    MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    MANIFEST.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     data_files = sorted(
         p for p in (ROOT / "data").iterdir()
         if p.is_file() and p.name not in ("MANIFEST.sha256", "MANIFEST.sha256.tsr", "MANIFEST.sha256.ots")
     )
     data_lines = [f"{sha256_file(p)}  {p.name}" for p in data_files]
-    DATA_MANIFEST.write_text("\n".join(data_lines) + "\n", encoding="utf-8")
-    print(f"Wrote MANIFEST.sha256 ({len(lines)} artifacts) and data/MANIFEST.sha256 ({len(data_lines)} datasets).")
+    DATA_MANIFEST.write_bytes(("\n".join(data_lines) + "\n").encode("utf-8"))
+    print(f"Wrote MANIFEST.sha256 ({len(lines)} artifacts, LF) and data/MANIFEST.sha256 ({len(data_lines)} datasets, LF).")
 
 
 def verify_manifest() -> None:

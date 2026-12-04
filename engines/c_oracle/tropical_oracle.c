@@ -15,8 +15,15 @@
 #include <string.h>
 #include <time.h>
 
+#ifdef NO_ASM_ORACLE
+static void tropical_fw_step_c(int64_t *D, int64_t n, int64_t p);
+static int rack_kink_invariance_c(const uint8_t *op, int64_t n);
+static void tropical_fw_step_x64(int64_t *D, int64_t n, int64_t p) { tropical_fw_step_c(D, n, p); }
+static int64_t rack_kink_invariance_x64(const uint8_t *op, int64_t n) { return (int64_t)rack_kink_invariance_c(op, n); }
+#else
 extern void tropical_fw_step_x64(int64_t *D, int64_t n, int64_t p);
 extern int64_t rack_kink_invariance_x64(const uint8_t *op, int64_t n);
+#endif
 
 static uint64_t rng_state = 0x202612039E3779B9ULL;
 static uint64_t xorshift64(void) {

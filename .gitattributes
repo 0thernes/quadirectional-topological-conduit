@@ -8,3 +8,7 @@
 *.exe binary
 *.o binary
 *.dll binary
+*.tsr binary
+*.ots binary
+*.wasm binary
+*.bundle binary
