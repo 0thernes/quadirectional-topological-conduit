@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
+*.png binary
+*.xlsx binary
+*.zip binary
+*.tar.gz binary
+*.exe binary
+*.o binary
+*.dll binary

@@ -1,0 +1,5 @@
+---
+description: Canonical project governance and Build Standard v1.2.0 rules
+alwaysApply: true
+---
+Follow `AGENTS.md` at the repository root as the canonical specification for all build, verification, Lean 4.35.0 six-kernel replay, and legal hygiene rules.

@@ -1,0 +1,35 @@
+# Lean 4 build caches & transient export
+lean/.lake/
+dist/*.export
+dist/nanoda_config.json
+
+# Rust / Zig / C / C++ build intermediates
+engines/rust_certifier/target/
+engines/zig_tropical/.zig-cache/
+engines/zig_tropical/zig-out/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+
+# Python & LaTeX intermediates
+__pycache__/
+*.pyc
+.pytest_cache/
+paper/build/*.aux
+paper/build/*.bbl
+paper/build/*.blg
+paper/build/*.log
+paper/build/*.out
+paper/build/*.toc
+paper/build/*.fls
+paper/build/*.fdb_latexmk
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
