@@ -387,13 +387,22 @@ def main() -> None:
     CHK_OUT.mkdir(parents=True, exist_ok=True)
     data = build_canonical_data()
 
-    # 1. PDF + TeX + Bib + Figures + arXiv tarball + AXIOMS + 6-kernel report
+    # 1. PDF + TeX + Bib + Figures + arXiv tarball + AXIOMS + 6-kernel report + RFC 3161 & OTS timestamps
     shutil.copy2(ROOT / "dist" / "Donahue_2026_quadirectional_topological_conduit.pdf", WP_OUT / f"{SLUG}.pdf")
     shutil.copy2(ROOT / "paper" / "main.tex", WP_OUT / f"{SLUG}.tex")
     shutil.copy2(ROOT / "paper" / "refs.bib", WP_OUT / "refs.bib")
     shutil.copy2(ROOT / "dist" / "arxiv_submission.tar.gz", WP_OUT / "arxiv_submission.tar.gz")
     shutil.copy2(ROOT / "dist" / "AXIOMS.txt", WP_OUT / "AXIOMS.txt")
     shutil.copy2(ROOT / "dist" / "six_kernel_report.json", WP_OUT / "six_kernel_report.json")
+    for ts_src, ts_name in (
+        ("dist/MANIFEST.sha256.tsr", "REPO_MANIFEST.sha256.tsr"),
+        ("dist/MANIFEST.sha256.ots", "REPO_MANIFEST.sha256.ots"),
+        ("data/MANIFEST.sha256.tsr", "DATA_MANIFEST.sha256.tsr"),
+        ("data/MANIFEST.sha256.ots", "DATA_MANIFEST.sha256.ots"),
+        (".zenodo.json", ".zenodo.json"),
+    ):
+        if (ROOT / ts_src).exists():
+            shutil.copy2(ROOT / ts_src, WP_OUT / ts_name)
     fig_dst = WP_OUT / "figures"
     fig_dst.mkdir(exist_ok=True)
     for fig in (ROOT / "paper" / "figures").glob("*.pdf"):
@@ -511,6 +520,15 @@ def main() -> None:
         ("INDEX.md", "INDEX.md"),
         ("MANIFEST.sha256", "REPO_MANIFEST.sha256"),
         ("data/MANIFEST.sha256", "DATA_MANIFEST.sha256"),
+        ("dist/MANIFEST.sha256.tsr", "REPO_MANIFEST.sha256.tsr"),
+        ("dist/MANIFEST.sha256.ots", "REPO_MANIFEST.sha256.ots"),
+        ("data/MANIFEST.sha256.tsr", "DATA_MANIFEST.sha256.tsr"),
+        ("data/MANIFEST.sha256.ots", "DATA_MANIFEST.sha256.ots"),
+        (".zenodo.json", ".zenodo.json"),
+        ("docs/LITERATURE_SEARCH.md", "LITERATURE_SEARCH.md"),
+        ("docs/EXPORT_CONTROL_SCREEN.md", "EXPORT_CONTROL_SCREEN.md"),
+        ("docs/PROVENANCE_LOG.md", "PROVENANCE_LOG.md"),
+        ("docs/VENUE_DISCLOSURES.md", "VENUE_DISCLOSURES.md"),
         ("docs/reviews/HARDENING_CYCLE_1.md", "HARDENING_CYCLE_1.md"),
         ("docs/reviews/HARDENING_CYCLE_2.md", "HARDENING_CYCLE_2.md"),
         ("docs/reviews/HARDENING_CYCLE_3.md", "HARDENING_CYCLE_3.md"),
