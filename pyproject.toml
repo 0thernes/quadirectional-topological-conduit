@@ -1,0 +1,10 @@
+[project]
+name = "quadirectional-topological-conduit"
+version = "1.0.0"
+description = "Beyond Circles in Circles: Quadirectional Topological Hinge Conduits & Six-Kernel Lean 4 Verification"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

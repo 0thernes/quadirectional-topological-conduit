@@ -1,0 +1,433 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\YB}{\mathrm{YB}}
+\newcommand{\op}{\triangleright}
+\newcommand{\code}[1]{\ifmmode\text{\footnotesize\ttfamily #1}\else{\footnotesize\ttfamily\def\_{\textunderscore\allowbreak}#1}\fi}
+\emergencystretch=2.5em
+\raggedbottom
+
+\title[Beyond Circles in Circles: Quadirectional Topological Conduits]{Beyond Circles in Circles: Tropical Parent-State Dominance,\\
+Quadirectional Topological Hinge Conduits, and Quandle-Braided\\
+Synthetic-Dimension Quantum Transport}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Status: Preprint --- \textbf{Not peer reviewed}. Code and Lean~4 proofs are licensed under Apache-2.0; this manuscript and all figures are licensed under CC-BY-4.0. Full reproducibility artifacts reside in the \code{quadirectional-topological-conduit} (\code{v1.0.0}) repository.}
+
+\date{December 3, 2026}
+\subjclass[2020]{Primary 52C15, 20N02, 81V70; Secondary 16T25, 35P20, 81P45, 03B35}
+\keywords{Circle packing, max-plus tropical closure, parent-state dominance, higher-order topological insulators, Benalcazar--Bernevig--Hughes quadrupole, racks and quandles, Yang--Baxter equation, synthetic dimensions, P{\'o}lya conjecture, Lean~4, six-kernel verification}
+
+\begin{document}
+
+\begin{abstract}
+Conventional multi-conductor cables are geometrically trapped inside a ``circles-in-circles'' paradigm: packing congruent cylindrical wires inside a circular jacket obeys the Thue hexagonal ceiling $\eta < \pi/(2\sqrt{3}) < 0.907$ (falling to $76.12\%$ at $n=21$, leaving $23.88\%$ dead void), suffers $O(n^2)$ combinatorial state explosion in parent-state search, loses $>99.7\%$ of solid copper cross-section to skin-effect dead metal at $10\text{--}100\,\mathrm{GHz}$, and incurs circular polarization-mode degeneracy (PMD) alongside algebraic $1/N^2$ crosstalk. We replace circular multi-wire bundles with a mathematically unified, physically fabricable alternative: a monolithic non-circular \emph{Quadirectional Topological Hinge Conduit} combining Benalcazar--Bernevig--Hughes (BBH) second-order quadrupole hinge transport, rack/quandle kink-orbit channel shielding, and electro-optic synthetic frequency-comb multiplexing.
+
+All algebraic, combinatorial, and topological foundations are constructively formalized in zero-Mathlib Lean~4.35.0 ($11$ modules, $2{,}143$ lines, $88$ verified theorems, $0$ \code{sorry}, $0$ \code{Classical.choice} across all $54$ audited declarations) and independently verified by six distinct kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche {-}{-}verified}, \code{con-ron {-}{-}verified}, and \code{nanoda\_bin}) with a live negative tamper test. Along the connected problem chain anchored on \code{555tery/quandle-orbit-series} (Issues~\#5, \#13, \#14, \#93, \#113), we establish: (i)~a complete sharp resolution of the open multistep parent-state dominance problem for equal-circle packing (Issue~\#113)---proving exact $k$-step dominance for all $k \ge 1$ at fixed boundary radius $b$, refuting cross-radius dominance via both a minimal $n=2$ tropical Lean witness and a safe-Rust certified Euclidean packing counterexample ($b=3.80 \to b'=0.20$), and proving a sufficient multi-radius criterion; (ii)~exact geometric bounds for circular packing deficits, P{\'o}lya's $1954$ square-waveguide eigenvalue conjecture (Lean-proved for $\Lambda \le 300$, Rust-certified for $\Lambda \le 10{,}000$), non-circular $3{:}2$ PMD degeneracy splitting ($+68.07\%$ vs.\ $0.00\%$ for circular disks), and GHz skin-depth collapse; (iii)~exact $\ZZ[i]$ BBH Clifford algebra, chiral zero-energy hinge eigenstates, $4\times 4$ non-reciprocal zero-backscattering circulator $S_{\mathrm{quad}}$ ($S_{\mathrm{quad}}^4 = I_4$, $S_{ii} = 0$), C++23 finite-prism isolation climbing to $93.88\,\mathrm{dB}$ at $N=8$ ($+57.76\,\mathrm{dB}$ over $1/N^2$ dipole crosstalk), $K=200$ chiral-disorder protection, native Eshkol dual-number autodiff, and a $1{,}997.89\times$ QGTL Fubini--Study metric peak at the critical point $r=1$; (iv)~universal kink-automorphism and kink-orbit fibre subrack theorems for \emph{all} racks, zero inter-orbit leakage under arbitrary braid words $w \in B_m$, sharpness of the BCNW~Q5.7 depth bound ($2=1+1$), separation of Soloviev derived-rack depth from retraction level ($\mathrm{mpl}=\infty$), exhaustive Zig order-$4$ census ($114$ labeled racks), and $6$-qubit Tsotchke Moonlab WASM simulations showing $100.0000\%$ orbit-shielded retention ($1.11\times 10^{-16}$ leakage) versus $77.19\%$ for unshielded circular crosstalk; and (v)~synthetic-dimension multiplexing ($512$ channels inside a $32\,\mu\mathrm{m}$ $\mathrm{Si}_3\mathrm{N}_4$/TFLN prism, $12.8\,\mathrm{Tbps}$ analytical blueprint) together with Lov{\'a}sz $C_5$ zero-error superadditivity, BSST entanglement-assisted capacity bounds, and a pre-registered paired QRNG-versus-PRNG benchmark honestly confirming the null hypothesis ($p_{\mathrm{Holm}} = 1.000$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Linked Problem Chain, and Epistemic Boundaries}
+\label{sec:intro}
+
+For more than a century, electrical and optical interconnects have followed a single geometric template: pack $n$ congruent circular wires or cylindrical fiber cores inside a larger circular jacket. Although mechanically convenient for extrusion and stranding, this ``circles-in-circles'' architecture collides simultaneously with four independent mathematical and physical barriers:
+\begin{enumerate}
+  \item \textbf{Geometric Packing Ceiling and Void Waste.} By Thue's theorem and Graham--Lubachevsky--Nurmela--{\"O}sterg{\aa}rd~\cite{Graham1998}, equal circles in the plane cannot exceed density $\eta_{\mathrm{hex}} = \pi/(2\sqrt{3}) \approx 90.69\%$, and finite circular containers suffer severe boundary frustration: at $n=21$ (the first unsettled threshold highlighted in~\cite{Pokulevskii2026}, Issue~\#113), the best known packing achieves only $\eta_{21} = 76.12\%$ ($23.88\%$ wasted cross-sectional area), dropping to $74.35\%$ at $n=22$.
+  \item \textbf{Exponential Combinatorial Pruning Collapse.} Even finding optimal circular packings via max-plus tropical parent-state reduction encounters a sharp cross-radius obstruction and an $O(n^2)$ partial-order curse of dimensionality that drives Pareto pruning rates from $64.50\%$ at $n=4$ down to $0.00\%$ by $n=12$ (Section~\ref{sec:tropical}).
+  \item \textbf{High-Frequency Skin-Effect Dead Metal and Circular Degeneracy.} In a $1\,\mathrm{mm}$ radius copper wire, electromagnetic skin depth shrinks to $\delta = 0.652\,\mu\mathrm{m}$ at $10\,\mathrm{GHz}$ ($99.74\%$ unused interior metal) and $0.206\,\mu\mathrm{m}$ at $100\,\mathrm{GHz}$ ($99.92\%$ dead metal). Simultaneously, exact rotational symmetry of circular waveguides (and $D_4$ symmetry of squares) forces first-excited-mode polarization-mode degeneracy (PMD, $0.00\%$ splitting), while radiative inter-wire crosstalk decays only algebraically as $O(1/N^2)$ with separation.
+  \item \textbf{Lack of Algebraic Channel Shielding.} Coupled parallel cylindrical waveguides mix propagating modes whenever fabrication imperfections or bends introduce inter-core perturbations, unless protected by an algebraic invariant such as a topological bulk gap or a braid-invariant rack orbit decomposition.
+\end{enumerate}
+
+Rather than marginally tuning circular wire packings, this paper develops and formally verifies an interconnected chain of mathematical resolutions and a physically fabricable replacement paradigm: a monolithic, non-circular \emph{Quadirectional Topological Hinge Conduit} that combines (a)~space-filling non-circular cross-sections ($\eta = 1$, lifting circular PMD degeneracy), (b)~second-order Benalcazar--Bernevig--Hughes (BBH)~\cite{Benalcazar2017} quadrupole corner/hinge modes providing four chiral, exponentially isolated transport channels ($O(|\gamma/\lambda|^{N-1})$ versus $O(1/N^2)$), (c)~exact rack/quandle kink-orbit shielding~\cite{FennRourke1992,Bonatto2021,Pokulevskii2026} eliminating inter-orbit leakage under arbitrary braid-group routing words, and (d)~electro-optic synthetic frequency-comb dimensions~\cite{Yuan2018,Lustig2019} paired with entanglement-assisted quantum channel coding~\cite{Shannon1956,Lovasz1979,Bennett2002}.
+
+\subsection{Summary of Principal Formalized Theorems}
+
+All core mathematical theorems in this manuscript are formalized constructively in zero-Mathlib Lean~4.35.0~\cite{Moura2021} (\code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, $0$ \code{sorry}, $0$ \code{native\_decide}, $0$ custom axioms, and $0$ uses of \code{Classical.choice} across all $54$ audited declarations) and independently re-verified by six distinct kernel implementations (Section~\ref{sec:verification}).
+
+\begin{theorem}[Sharp Resolution of Issue~\#113 Multistep Tropical Dominance]
+\label{thm:tropical}
+Let $W \in \ZZ^{n \times n}$ be a weighted directed graph ($n \ge 1$) with Floyd--Warshall max-plus closure $D = W^*$ and boundary insertion vectors $w_{\mathrm{in}}, w_{\mathrm{out}} \in \ZZ^n$ defining the reduced boundary matrix $A_{ji} \coloneqq w_{\mathrm{out}}(j) + D_{ji} + w_{\mathrm{in}}(i)$.
+\begin{enumerate}
+  \item \emph{(Tropical Feasibility \& One-Step Criterion, \code{tropical\_feasibility\_iff\_diag\_nonpos}, \code{oneStep\_insertion\_feasible\_iff}).} There exists $\theta \colon \mathrm{Fin}\, n \to \ZZ$ satisfying $\theta_j - \theta_i \ge W_{ij}$ iff $D_{ii} \le 0$ for all $i$; one-step boundary insertion into $(W, D)$ is feasible iff $A_{ji} \le 0$ for all $j, i$.
+  \item \emph{(Positive Half --- All-$k$ Same-Radius Dominance, \code{multistep\_same\_radius\_dominance\_all\_k}).} If $A_Y(j,i) \le A_X(j,i)$ entrywise for two feasible parents $X, Y$ at fixed boundary radius $b$, then for \textbf{every} $k \ge 1$ and every $k$-step boundary extension $(c_{pq})$ compatible with $X$, the identical boundary potentials $\psi \colon \mathrm{Fin}\, k \to \ZZ$ admit a constructive valid completion for $Y$.
+  \item \emph{(Negative Half --- Cross-Radius Refutation, \code{cross\_radius\_dominance\_refutation}).} Same-radius dominance $A_b(Y) \le A_b(X)$ does \textbf{not} preserve feasibility at a second radius $b' \neq b$: there exists a minimal $n=2$ feasible pair $(X, Y)$ with $A_b(Y) \le A_b(X)$ where $X$ admits a $b'$-insertion while $Y$ acquires a positive cycle ($D_{00} = 1 > 0$). Moreover, a safe-Rust Euclidean certificate realizes this obstruction geometrically for unit disks at $b = 3.80$ and $b' = 0.20$.
+  \item \emph{(Sufficient Multi-Radius Rule, \code{universal\_multiradius\_dominance}).} Entrywise closure domination $D_Y \le D_X$ paired with separation domination preserves feasibility across all $k$-step mixed-radius insertions.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Packing Deficits, P{\'o}lya's Square Waveguide Bound, PMD Lifting, and Skin Collapse]
+\label{thm:packing-polya}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Thue Rational Ceiling \& Finite Deficits, \code{thue\_hexagonal\_ceiling\_rational\_bound}, \code{finite\_circle\_packing\_deficits}, $0$ axioms).} Using $\pi < 355/113$ and $1732^2 < 3 \cdot 1000^2$, the hexagonal equal-circle packing ceiling obeys $\pi/(2\sqrt{3}) < 907/1000 < 1$, while finite circular packings obey $\eta_2 = 1/2$, $\eta_7 = 7/9 < 78/100$, and $\eta_{21} < 77/100$.
+  \item \emph{(P{\'o}lya's $1954$ Conjecture for the Square Waveguide, \code{polya\_square\_cell\_inside\_quarter\_disk}, \code{polya\_unit\_cells\_disjoint}, \code{polya\_square\_exact\_all\_up\_to\_300}).} Every Dirichlet lattice mode $(m,n) \in \NN_{\ge 1}^2$ with $m^2 + n^2 \le \Lambda$ owns a pairwise-disjoint unit square $[m-1, m] \times [n-1, n]$ strictly contained inside the quarter-disk $x^2 + y^2 \le \Lambda$, and $10{,}000\, N_{\square}(\Lambda) \le 7{,}853\,\Lambda < (\pi/4)\Lambda$ holds for all $\Lambda \le 300$ in Lean (and for all $\Lambda \le 10{,}000$ in safe Rust, max ratio $0.776518$). The general P{\'o}lya conjecture for non-tiling domains remains \textbf{open}.
+  \item \emph{(Non-Circular PMD Degeneracy Lift, \code{noncircular\_rect\_splits\_pmd\_degeneracy}).} While the $1{:}1$ square waveguide exhibits exact PMD degeneracy $\lambda_{1,2} = \lambda_{2,1} = 5$, the non-circular $3{:}2$ prism has strictly simple low-lying spectrum $13 < 25 < 40 < 45$.
+  \item \emph{(Skin-Depth Annulus Collapse, \code{skin\_depth\_area\_collapse}, \code{skin\_depth\_ghz\_dead\_metal\_bound}).} A circular wire of radius $R$ with skin depth $\delta \le R$ has conducting annulus fraction $\delta(2R-\delta)/R^2$; whenever $100\delta \le R$, strictly less than $2\%$ of the conductor cross-section lies within one skin depth.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[BBH Quadrupole Algebra, Hinge Zero Modes, and Quadirectional Circulator]
+\label{thm:bbh}
+Over the Gaussian integers $\ZZ[i]$, the four $4\times 4$ BBH Dirac matrices $\Gamma_1,\dots,\Gamma_4$ and chiral operator $\Gamma_5 = \mathrm{diag}(1,1,-1,-1)$ satisfy:
+\begin{enumerate}
+  \item \emph{(BBH Clifford Algebra; \code{bbh\_clifford\_hermitian\_and\_anticomm}, \code{bbh\_chiral\_anticommutation}, \code{bbh\_hamiltonian\_sq\_exact}, \code{bbh\_bulk\_gap\_lower\_bound}).} $\Gamma_a^\dagger = \Gamma_a$, $\{\Gamma_a,\Gamma_b\} = 2\delta_{ab}I_4$, $\{\Gamma_5, H_{\mathrm{BBH}}\} = 0$, $H_{\mathrm{BBH}}^2 = (\sum_{a=1}^4 d_a^2) I_4$, and for every momentum on a scaled circle of radius $S$, $E^2 \ge 2(\lambda - \gamma)^2 S^2$.
+  \item \emph{(Exact Corner/Hinge Eigenstate \& Exponential Advantage; \code{bbh\_exact\_corner\_hinge\_zero\_mode} and \code{bbh\_exponential\_beats\_algebraic\_all\_N}).} On the open quadrant, the sublattice-$A$ state $\psi_A(x,y) = (-\gamma)^{x+y}\lambda^{M-x-y}$ is an exact zero-energy eigenstate ($H_{\mathrm{BBH}}\psi = 0$), and for every prism width $N \ge 3$ at $r = \gamma/\lambda = 1/4$, exponential topological suppression strictly beats classical $1/N^2$ crosstalk: $N^2 < 4^{N-1}$.
+  \item \emph{(Zero-Backscattering Circulator; \code{quadirectional\_scattering\_unitary\_zero\_backscatter}).} The $4\times 4$ scattering matrix $S_{\mathrm{quad}}$ with cyclic entries $S_{01} = 1$, $S_{12} = i$, $S_{23} = 1$, $S_{30} = -i$ is unitary ($S^\dagger S = S S^\dagger = I_4$), strictly backscattering-free ($S_{ii} = 0$), order-$4$ ($S^4 = I_4$, $S^2 \neq I_4$), and non-reciprocal ($S^\top \neq S$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Rack Kink-Orbit Subrack Shielding, BCNW Sharpness, and MPL Separation]
+\label{thm:rack-orbit}
+Let $(X, \op)$ be an arbitrary (finite or infinite) rack with left translations $L_x(y) = x \op y$ and kink map $\kappa(x) \coloneqq x \op x$.
+\begin{enumerate}
+  \item \emph{(Universal Kink Automorphism \& Orbit-Fibre Subrack, \code{rack\_kink\_left\_translation\_eq}, \code{rack\_kink\_is\_automorphism}, \code{kink\_orbit\_fibre\_is\_subrack}, \code{naive\_rack\_fibre\_not\_subrack}).} For every rack $X$, $L_{\kappa(x)} = L_x$ and $\kappa$ is a bijective rack automorphism with constructive inverse $\kappa^{-1}(y) = L_y^{-1}(y)$ ($0$ axioms). While the naive point fibre $f^{-1}(b)$ of a rack epimorphism fails subrack closure (counterexample $\mathrm{Fin}\, 4 \to \mathrm{Fin}\, 2$, settling Issue~\#5 Task~4), the kink-orbit fibre $F_b^* \coloneqq \{x \in X \mid \exists k \in \ZZ,\, f(x) = \kappa_Q^k(b)\}$ is \textbf{always} a subrack of $X$.
+  \item \emph{(Zero Inter-Orbit Leakage Under Arbitrary Braid Words, \code{braid\_word\_zero\_interorbit\_leakage}, $0$ axioms).} For every orbit-closed channel subset $S \subseteq X$ and every finite Artin braid word $w \in B_m$ acting on $X^m$, channels initialized inside $S^m$ remain strictly confined to $S^m$.
+  \item \emph{(BCNW~Q5.7 Sharpness \& Soloviev Derived-Rack Separation, \code{bcnw\_q57\_sharpness\_2\_eq\_1\_plus\_1}, \code{derived\_rack\_depth\_separates\_from\_mpl}).} There exists a rack extension $q_4^{\mathrm{sharp}} \to \mathrm{triv}_2$ attaining exact orbit-series depth $2 = 1 + 1$ (Issue~\#13), and the canonical order-$4$ irretractable involutive Yang--Baxter solution $\mathrm{ybe4R}$ ($\mathrm{mpl} = \infty$) has strictly trivial Soloviev derived rack $J \circ r \circ J^{-1}(x,y) = (y,x)$ (Issue~\#5 Task~6).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Synthetic-Dimension Multiplexing, Zero-Error Superadditivity, and BSST Capacity]
+\label{thm:capacity}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Synthetic Conduit Channel Advantage, \code{synthetic\_conduit\_beats\_circular\_cable}, $0$ axioms).} Four topological hinges multiplexed across $M=64$ synthetic frequency-comb modes and $2$ chiralities supply $4 \times 64 \times 2 = 512$ channels, exceeding a $21$-wire circular cable by $>24\times$ in channel count and $>670\times$ in area-normalized spatial density.
+  \item \emph{(Lov{\'a}sz $C_5$ Zero-Error Superadditivity, \code{lovasz\_c5\_zero\_error\_superadditivity}).} The $5$-cycle confusability graph obeys $\alpha(C_5) = 2$ on single channel uses yet $\alpha(C_5 \boxtimes C_5) \ge 5 > 2^2 = 4$ on paired channel uses~\cite{Shannon1956,Lovasz1979}.
+  \item \emph{(BSST Boost; \code{bsst\_depolarizing\_quadratic\_advantage}, \code{bsst\_quadirectional\_and\_4qubit\_boosts}).} For every $d$-dimensional depolarizing channel, $(d^2-1) = (d+1)(d-1)$, yielding asymptotic entanglement-assisted capacity ratios $C_{\mathrm{EA}}/C_{\mathrm{H}} \to d+1$ ($3\times$ for $d=2$, $5\times$ for $d=4$ quadirectional hinges, and $17\times$ for $d=16$ braided $4$-qubit blocks)~\cite{Bennett2002}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Epistemic Verification Boundaries}
+
+Following defensible independent research standards, Table~\ref{tab:epistemic} classifies every claim strictly by its verification tier. We explicitly claim \textbf{$0 / 1{,}900$} grand open problems from external mega-atlases retired; the general non-tiling P{\'o}lya conjecture remains open; all floating-point physics, Moonlab WASM, QGTL, Eshkol, and QRNG experiments are explicitly tagged \code{numerical\_approximation}; and the hardware blueprints in Section~\ref{sec:capacity} are analytical, simulation-backed specifications not yet fabricated in a cleanroom.
+
+\begin{table}[htbp]
+\centering
+\caption{Epistemic verification matrix separating kernel-verified Lean~4.35.0 proofs, certified arithmetic, differential checks, numerical simulations, empirical null tests, design blueprints, and open frontiers.}
+\label{tab:epistemic}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{8.5cm} @{}}
+\toprule
+\textbf{Artifact / Claim} & \textbf{Epistemic Tier} & \textbf{Exact Evidence \& Trust Boundary} \\
+\midrule
+$88$ Lean~4.35.0 theorems ($54$ audited in \code{AXIOMS.txt}) & \code{kernel\_verified} & Accepted by $6/6$ independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, \code{nanoda\_bin}); $0$ \code{sorry}, $0$ \code{Classical.choice}, $10$ zero-axiom thms. \\
+C11 vs.\ x86-64 ASM tropical \& kink oracle & \code{diff\_verified} & $10{,}000$ random graphs ($n=2\text{--}16$), $5{,}000$ multistep pairs, $1{,}002$ kink tables: $0$ mismatches; LLVM-21 Clang UBSan trap pass. \\
+Rust Euclidean counterexample, P{\'o}lya $\Lambda \le 10^4$, Zig order-$4$ census & \code{cert\_exact\_float} & Safe Rust (\code{\#![forbid(unsafe\_code)]}) exact integers + IEEE-754 cosine-law margins ($+5.42\,\mathrm{rad}$ vs.\ $+0.215\,\mathrm{rad}$); Zig exhaustive $331{,}776$-table scan ($114$ racks). \\
+C++23 BBH ED, Helmholtz PMD, BSST curves & \code{numerical\_approx} & Static C++23 float64 Jacobi ED ($N=4,6,8$, $K=200$ disorder trials), discrete FD Helmholtz cavities; outside Lean trust base. \\
+Moonlab WASM, QGTL $g_{rr}$, Eshkol autodiff & \code{numerical\_approx} & Vendored MIT Moonlab WASM v1.2.1 (CPU statevector, no QPU), vendored MIT QGTL C diff-geo, native Eshkol LLVM dual numbers. \\
+QRNG vs.\ PRNG paired benchmark ($N=40$) & \code{empirical\_null} & Pre-registered in \code{PREREGISTRATION.md} + Deviation~D1 (\code{DEVIATIONS.md}); $p_{\mathrm{Holm}} = 1.000$ (\code{NULL\_CONFIRMED}). \\
+$\mathrm{Si}_3\mathrm{N}_4$/TFLN prism \& $6\,\mathrm{GHz}$ cryo BBH bus & \code{design\_spec} & Fabricable analytical/simulation-backed engineering blueprints; \textbf{not yet fabricated} in hardware. \\
+General P{\'o}lya conjecture; exact $R_{21}$ optimality & \code{open\_frontier} & Square waveguide certified ($\Lambda \le 10^4$) and multistep dominance settled, while general P{\'o}lya and Euclidean $R_{21}$ optimality remain open. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Max-Plus Tropical Closure and Resolution of Issue~\#113 Multistep Dominance}
+\label{sec:tropical}
+
+In the equal-circle-in-a-circle packing program~\cite{Graham1998,Pokulevskii2026}, inserting $n$ interior unit disks at fixed radial coordinates $r_1,\dots,r_n$ imposes pairwise minimum angular separations $\theta_j - \theta_i \ge W_{ij}$ modulo $2\pi$. Lifting to universal-cover potentials $\theta \colon \mathrm{Fin}\, n \to \ZZ$ (in exact scaled angular units), the feasibility of a cyclic ordering reduces to the absence of strictly positive directed cycles in $W$: letting $D = W^*$ be the max-plus Floyd--Warshall closure ($D_{ij}^{(k)} = \max(D_{ij}^{(k-1)}, D_{ik}^{(k-1)} + D_{kj}^{(k-1)})$), Theorem~\ref{thm:tropical}(1) proves constructively in \code{QuadConduit/TropicalDominance.lean} that a valid potential exists iff $\forall i,\, D_{ii} \le 0$ (witnessed explicitly by $\theta_j \coloneqq \max_k D_{kj}$).
+
+\subsection{Why Same-Radius Dominance Holds for All \texorpdfstring{$k \ge 1$}{k >= 1} Yet Cross-Radius Dominance Fails}
+
+When attaching boundary disks at radius $b$, each parent $X$ induces a reduced $n\times n$ boundary-constraint matrix $A_b(X)_{ji} \coloneqq w_{\mathrm{out}}(j) + D_X(j,i) + w_{\mathrm{in}}(i)$. Issue~\#113 of~\cite{Pokulevskii2026} posed as its central open question whether entrywise one-step dominance $A_b(Y) \le A_b(X)$ lifts to multistep ($k \ge 2$) dominance. We resolve both regimes sharply:
+
+\begin{proof}[Proof Idea of Theorem~\ref{thm:tropical}(2)--(3)]
+For fixed boundary radius $b$ and any $k \ge 1$ boundary disks with mutual constraints $U_{rs}$ ($r,s \in \mathrm{Fin}\, k$), suppose $(\theta_X, \psi)$ satisfies $\theta_X(j) - \psi_r \ge w_{\mathrm{out}}^X(r,j)$, $\psi_s - \theta_X(i) \ge w_{\mathrm{in}}^X(i,s)$, and $\theta_X(i) - \theta_X(j) \ge D_X(j,i)$ (with reflexive $D(u,u) = 0$). For every $r,s \in \mathrm{Fin}\, k$ and $j, i \in \mathrm{Fin}\, n$,
+\[\begin{aligned}
+  \psi_s - \psi_r
+  &= (\psi_s - \theta_X(i)) + (\theta_X(i) - \theta_X(j)) + (\theta_X(j) - \psi_r) \\
+  &\ge w_{\mathrm{out}}^X(r,j) + D_X(j,i) + w_{\mathrm{in}}^X(i,s) \ge w_{\mathrm{out}}^Y(r,j) + D_Y(j,i) + w_{\mathrm{in}}^Y(i,s),
+\end{aligned}\]
+since $w_{\mathrm{out}}^Y(r,j) + D_Y(j,i) + w_{\mathrm{in}}^Y(i,s)$ shifts $A_b(Y)_{ji} \le A_b(X)_{ji}$ by the identical angular wrap constants. Rewriting this inequality yields
+\[
+  \max_{r \in \mathrm{Fin}\, k,\, j \in \mathrm{Fin}\, n} \bigl(\psi_r + w_{\mathrm{out}}^Y(r,j) + D_Y(j, u)\bigr)
+  \;\le\;
+  \min_{s \in \mathrm{Fin}\, k} \bigl(\psi_s - w_{\mathrm{in}}^Y(u, s)\bigr)
+\]
+for every interior node $u \in \mathrm{Fin}\, n$. Defining $\theta_Y(u)$ directly as this left-hand maximum constructs a valid interior potential for $Y$ that reuses the \emph{exact same} boundary angles $\psi$ (automatically preserving all mutual boundary constraints $U_{rs}$ for every $k \ge 1$).
+
+Conversely, when a second insertion occurs at a different radius $b' \neq b$, the Euclidean separation angle between a parent disk at radius $r$ and a new disk at radius $b$ is $h(r, b) = \arccos\bigl((r^2 + b^2 - 4)/(2rb)\bigr)$, whose radial derivative
+\[
+  \frac{\partial h}{\partial r} \propto \frac{b^2 - 4 - r^2}{r^2}
+\]
+\emph{changes sign} across $r = \sqrt{b^2 - 4}$ (Figure~\ref{fig:packing}(b)): near the outer boundary ($b = 3.80$), $h(r, b)$ increases with $r$, whereas near the center ($b' = 0.20$), $h(r, b')$ decreases with $r$. Consequently, pulling parent $Y$ slightly inward ($r_Y = 1.82$ vs.\ $r_X = 2.40$) strictly relaxes $A_b(Y) \le A_b(X)$ at the outer boundary ($\max(A_b(Y) - A_b(X)) = -0.436421\,\mathrm{rad} < 0$) while simultaneously choking the interior cavity at $b' = 0.20$ so that $Y$ incurs a positive angular cycle excess of $+0.214584\,\mathrm{rad}$ above $2\pi$, whereas $X$ admits an explicit $3$-disk packing with minimum center distance $2.000002 \ge 2.0$ and angle margin $+5.4236\,\mathrm{rad}$.
+\end{proof}
+
+\subsection{Polyglot Verification and the \texorpdfstring{$O(n^2)$}{O(n\textasciicircum 2)} Pruning Curse}
+
+We independently validated Theorem~\ref{thm:tropical} across three native engines (Table~\ref{tab:tropical-engines}):
+\begin{itemize}
+  \item \textbf{ISO C11 vs.\ Hand-Written x86-64 Assembly} (\code{engines/c\_oracle}, \code{engines/asm\_x64}): $10{,}000$ randomized tropical graphs ($n=2\text{--}16$, $5{,}115$ feasible) and $5{,}000$ multistep dominance pairs ($k=1\text{--}4$) yielded $0$ mismatches between C11 and scalar x86-64 assembly, while Clang-21 \code{-fsanitize=undefined -fsanitize-trap=undefined} passed with zero traps. Benchmarking $25{,}000$ closures at $n=16$ measured $17.00\,\mathrm{ms}$ (auto-vectorized C11 \code{-O3}) versus $30.00\,\mathrm{ms}$ (scalar x86-64 assembly).
+  \item \textbf{Safe Rust~1.94.1 Certifier} (\code{\#![forbid(unsafe\_code)]}, strict \code{clippy -D warnings} clean): certified the Euclidean geometric counterexample at $b = 3.80, b' = 0.20$ alongside exact rational Packomania deficits for $n = 2,\dots,30$.
+  \item \textbf{Zig~0.17.1 Dominance Atlas} (\code{-OReleaseFast}): measured exact Pareto pruning rates of $A_Y \le A_X$ across $400$-state feasible parent pools, exposing why circular parent-state search inevitably stalls at scale: because $A_Y \le A_X$ imposes $n^2$ simultaneous inequalities, the survival fraction climbs from $35.50\%$ ($64.50\%$ pruned) at $n=4$ to $77.25\%$ at $n=6$, $96.50\%$ at $n=8$, $99.75\%$ at $n=10$, and $100.00\%$ ($0.00\%$ pruned) by $n=12$ (Figure~\ref{fig:packing}(c)).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_packing_vs_topological_conduit.pdf}
+\caption{(a)~Equal-circle-in-circle packing density $\eta_n = n/R_n^2$ versus the Thue ceiling $\pi/(2\sqrt{3}) \approx 90.69\%$ and space-filling non-circular tessellations ($\eta=100\%$); (b)~Exact Euclidean slope flip of $h(r,b)$ resolving Issue~\#113 cross-radius failure ($b=3.80 \to b'=0.20$); (c)~Zig~0.17.1 empirical collapse of $A_Y \le A_X$ Pareto pruning across $400$-state pools as $O(n^2)$ constraints overwhelm dominance.}
+\label{fig:packing}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-engine tropical dominance, geometric counterexample, and Zig $O(n^2)$ pruning measurements.}
+\label{tab:tropical-engines}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{2.3cm} @{}}
+\toprule
+\textbf{Engine / Toolchain} & \textbf{Experiment / Certificate} & \textbf{Key Metric} & \textbf{Status} \\
+\midrule
+Lean~4.35.0 ($6$ kernels) & $k$-step same-radius \& $n=2$ cross-radius & $21$ theorems in \code{TropicalDominance.lean} & PASS ($0$ \code{choice}) \\
+C11 + x86-64 ASM (GCC~16.1) & $10{,}000$ graphs + $5{,}000$ multistep pairs & $0$ mismatches; $17.0\,\mathrm{ms}$ vs.\ $30.0\,\mathrm{ms}$ & PASS (UBSan) \\
+Safe Rust~1.94.1 & Euclidean $b=3.80 \to b'=0.20$ witness & $\Delta A_b = -0.4364\,\mathrm{rad}$; $Y$ excess $+0.2146\,\mathrm{rad}$ & CERTIFIED \\
+Zig~0.17.1 (\code{-OReleaseFast}) & $400$-state pools ($n=4,6,8,10,12$) & $64.50\% \to 22.75\% \to 3.50\% \to 0.25\% \to 0.00\%$ & MEASURED \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Breaking Circular Geometry: Packing Deficits, P{\'o}lya's Conjecture, PMD Lifting, and Skin Collapse}
+\label{sec:geometry}
+
+The combinatorial exhaustion of circular packing in Section~\ref{sec:tropical} motivates asking a deeper physical question: \emph{should a high-density conduit cross-section be circular at all?} Four independent mathematical results formalize why abandoning circles yields an immediate structural advantage:
+
+\begin{enumerate}
+  \item \textbf{Packing Deficits.} Across Packomania benchmarks~\cite{Graham1998} audited in \code{rust\_certificates.json}, equal circular wires waste $50.00\%$ area at $n=2$, $22.22\%$ at the hexagonal ``magic number'' $n=7$, $19.68\%$ at $n=19$, $23.88\%$ at $n=21$, $25.65\%$ at $n=22$, and $21.90\%$ at $n=30$, never exceeding the Thue bound $\pi/(2\sqrt{3}) < 0.907$ proved algebraically in \code{thue\_hexagonal\_ceiling\_rational\_bound}. By contrast, monolithic rectangular or hexagonal waveguide prisms tile cross-sections at $\eta = 100\%$.
+  \item \textbf{Modal Counting \& P{\'o}lya's $1954$ Conjecture.} For a Dirichlet waveguide cross-section $\Omega \subset \RR^2$ of area $|\Omega|$, P{\'o}lya's $1954$ conjecture~\cite{Polya1961} asserts $N_\Omega(\Lambda) \le \frac{|\Omega|}{4\pi}\Lambda$ for all $\Lambda > 0$ (proved for plane-tiling domains by P{\'o}lya~\cite{Polya1961} and for Euclidean balls by Filonov--Levitin--Polterovich--Sher~\cite{Filonov2023}, while remaining \emph{open} for general non-tiling domains). In \code{QuadConduit/PackingAndPolya.lean}, we prove constructively for all $\Lambda \in \NN$ that each Dirichlet square mode $(m,n) \in \NN_{\ge 1}^2$ with $m^2+n^2 \le \Lambda$ owns a pairwise-disjoint unit cell $[m-1,m]\times[n-1,n]$ inside the quarter-disk of radius $\sqrt{\Lambda}$, verify $10{,}000\,N_\square(\Lambda) \le 7{,}853\,\Lambda$ for all $\Lambda \le 300$ via a depth-$9$ balanced binary proof tree in Lean, and extend the check in safe Rust across all $\Lambda \le 10{,}000$ ($0$ violations; maximum ratio $N_\square(\Lambda)/\Lambda = 0.776518$ attained at $\Lambda = 9{,}701$, safely below $\pi/4 = 0.785398$).
+  \item \textbf{Eliminating Polarization-Mode Degeneracy (PMD).} Circular disks and $1{:}1$ squares carry rotational symmetry that locks the first two excited waveguide modes into exact degeneracy ($\lambda_2 = \lambda_3$), causing random bend-induced mode mixing. Theorem~\ref{thm:packing-polya}(3) proves that a $3{:}2$ non-circular rectangular waveguide breaks this degeneracy completely ($13 < 25 < 40 < 45$). Independently, our static C++23 finite-difference Helmholtz eigensolver on equal-area cavities (Figure~\ref{fig:bbh}(c)) measures $0.00\%$ splitting for both the circular disk ($\lambda_2 = \lambda_3 = 40.481$) and symmetric square ($40.668$), versus a dramatic \textbf{$+68.07\%$} PMD split ($\lambda_2 = 33.767$, $\lambda_3 = 56.753$) for the equal-area $3{:}2$ prism.
+  \item \textbf{GHz Copper Skin-Depth Collapse.} For solid annealed copper ($\sigma = 5.8\times 10^7\,\mathrm{S/m}$), $\delta(f) = (\pi f \mu_0 \sigma)^{-1/2}$ drops to $0.652\,\mu\mathrm{m}$ at $10\,\mathrm{GHz}$ and $0.206\,\mu\mathrm{m}$ at $100\,\mathrm{GHz}$. By \code{skin\_depth\_area\_collapse}, a $1\,\mathrm{mm}$-radius solid copper wire utilizes only $0.261\%$ of its area at $10\,\mathrm{GHz}$ ($99.74\%$ dead metal) and $0.082\%$ at $100\,\mathrm{GHz}$ ($99.92\%$ dead metal). Moving to hollow-core or dielectric photonic/topological prisms~\cite{Poletti2014,Mittal2019} eliminates conductive bulk skin losses altogether.
+\end{enumerate}
+
+\section{Quadirectional Higher-Order Topological Hinge Conduits}
+\label{sec:bbh}
+
+To replace multiple isolated cylindrical wires with a single space-filling monolithic prism carrying four immune transport channels, we adopt the Benalcazar--Bernevig--Hughes (BBH)~\cite{Benalcazar2017} $2$D quantized quadrupole insulator stacked along the propagation axis $z$. Each $4$-site unit cell threads $\pi$ magnetic flux ($\gamma$ intra-cell hopping, $\lambda$ inter-cell hopping, ratio $r = \gamma/\lambda$), giving the Bloch Hamiltonian $H_{\mathrm{BBH}}(k_x, k_y) = \sum_{a=1}^4 d_a(k_x, k_y)\,\Gamma_a$ with
+\[
+  d_1 = \gamma + \lambda\cos k_x, \quad d_2 = -\lambda\sin k_x, \quad d_3 = \gamma + \lambda\cos k_y, \quad d_4 = -\lambda\sin k_y.
+\]
+As experimentally demonstrated in both microwave~\cite{Peterson2018}, phononic~\cite{SerraGarcia2018}, and silicon-photonic~\cite{Mittal2019} resonator arrays, the topological quadrupole phase ($|\gamma/\lambda| < 1$) hosts four exponentially localized corner states in the $2$D cross-section that extrude into four $1$D \emph{topological hinge waveguides} along the prism's four axial edges.
+
+\subsection{Exact Lean~4.35.0 Algebra and C++23 Finite-Prism Exact Diagonalization}
+
+In \code{QuadConduit/BBHQuadrupole.lean}, we formalize the entire $\ZZ[i]$ Clifford algebra without floating-point approximation: Hermitian anticommutation $\{\Gamma_a,\Gamma_b\} = 2\delta_{ab}I_4$, exact chiral symmetry $\{\Gamma_5, H_{\mathrm{BBH}}\} = 0$, $H_{\mathrm{BBH}}^2 = (\sum_a d_a^2)I_4$, the exact bulk gap lower bound $E^2 \ge 2(\lambda-\gamma)^2 S^2$, the exact open-quadrant zero-energy corner eigenstate $\psi_A(x,y) = (-\gamma)^{x+y}\lambda^{M-x-y}$, and the exact $4\times 4$ non-reciprocal zero-backscattering quadirectional circulator $S_{\mathrm{quad}}$ ($S_{\mathrm{quad}}^\dagger S_{\mathrm{quad}} = I_4$, $S_{ii} = 0$, $S_{\mathrm{quad}}^4 = I_4$, $S_{\mathrm{quad}}^\top \neq S_{\mathrm{quad}}$).
+
+To test finite-size hybridization and fabrication disorder beyond the semi-infinite analytic limit, our static C++23 simulator (\code{engines/cpp\_physics/bbh\_conduit\_sim.cpp}) performs full Jacobi exact diagonalization of finite $N \times N$ BBH prisms ($4N^2$ sites) across both clean dimerization sweeps and a pre-registered $K=200$ chiral-bond disorder ensemble (\code{PREREGISTRATION.md}, Experiment~1). Results are summarized in Table~\ref{tab:bbh-sim} and Figure~\ref{fig:bbh}.
+
+\begin{table}[htbp]
+\centering
+\caption{Static C++23 exact diagonalization of finite $N\times N$ BBH quadrupole prisms (\code{numerical\_approximation}): exponential inter-hinge isolation versus classical $1/N^2$ dipole crosstalk, phase collapse at $r \ge 1$, and pre-registered $K=200$ chiral-bond disorder survival.}
+\label{tab:bbh-sim}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\textbf{Width $N$} & \textbf{Sites} & $r = \gamma/\lambda$ & \textbf{Max Hinge $|E|/\lambda$} & \textbf{Bulk $E/\lambda$} & \textbf{4-Corner Wt.} & \textbf{BBH vs.\ $1/N^2$ (dB)} \\
+\midrule
+4 & 64 & 0.25 & $5.179 \times 10^{-3}$ & $0.8538$ & $87.95\%$ & $45.71$ vs.\ $24.08$ ($+21.63$) \\
+6 & 144 & 0.25 & $3.237 \times 10^{-4}$ & $0.7978$ & $87.89\%$ & $69.80$ vs.\ $31.13$ ($+38.67$) \\
+8 & 256 & 0.25 & $2.023 \times 10^{-5}$ & $0.7770$ & $87.89\%$ & $\mathbf{93.88}$ vs.\ $36.12$ ($\mathbf{+57.76}$) \\
+\midrule
+6 & 144 & 0.15 & $1.575 \times 10^{-5}$ & $0.8746$ & $95.55\%$ & $96.06$ vs.\ $31.13$ ($+64.93$) \\
+6 & 144 & 0.50 & $1.659 \times 10^{-2}$ & $0.6510$ & $56.51\%$ & $35.60$ vs.\ $31.13$ ($+4.48$) \\
+6 & 144 & 1.00 & $3.409 \times 10^{-1}$ & $0.7491$ & $10.29\%$ & $9.35$ (critical point) \\
+6 & 144 & 1.25 & $6.306 \times 10^{-1}$ & $0.9799$ & $5.64\%$ & $4.00$ (trivial phase) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_bbh_isolation_and_disorder.pdf}
+\caption{(a)~BBH finite-prism inter-hinge isolation ($r=0.25$) reaching $93.88\,\mathrm{dB}$ at $N=8$ ($+57.76\,\mathrm{dB}$ over $1/N^2$ classical dipole crosstalk, matching exact $16.000\times$ suppression per $\Delta N = 2$); (b)~Pre-registered $K=200$ chiral-bond disorder sweep at $N=6, r=0.25$ ($200/200$ protected below $10^{-2}\lambda$ for $W \le 0.2\lambda$, $196/200$ at $0.4\lambda$, $168/200$ at $0.6\lambda$); (c)~Equal-area Helmholtz cavity spectra demonstrating $+68.07\%$ PMD degeneracy splitting in a $3{:}2$ non-circular prism.}
+\label{fig:bbh}
+\end{figure}
+\FloatBarrier
+
+Three quantitative findings stand out:
+\begin{enumerate}
+  \item \textbf{Exact Exponential Scaling.} Stepping $N = 4 \to 6 \to 8$ at $r = 0.25$ shrinks the finite-size hinge hybridization splitting by exact factors of $16.000\times$ per $\Delta N = 2$ ($5.179\times 10^{-3} \to 3.237\times 10^{-4} \to 2.023\times 10^{-5}\,\lambda$), matching $r^{\Delta N} = 0.25^2 = 1/16$ to five significant digits and reaching $93.88\,\mathrm{dB}$ isolation at $N=8$ ($+57.76\,\mathrm{dB}$ above $1/N^2$ wire crosstalk). Crossing $r=1$ into the trivial phase ($r=1.25$) collapses corner localization from $87.89\%$ to $5.64\%$.
+  \item \textbf{Disorder Protection and Honest Strong-Disorder Boundary.} Across $K=200$ random chiral-bond disorder realizations at $N=6, r=0.25$, $200/200$ trials stay strictly below $|E| < 10^{-2}\lambda$ for $W/\lambda \in \{0.0, 0.1, 0.2\}$ (worst-case $3.26\times 10^{-3}\lambda$ at $W=0.2\lambda$). At strong disorder $W=0.4\lambda$, $196/200$ remain protected (mean $1.48\times 10^{-3}\lambda$, worst $1.73\times 10^{-2}\lambda$); at $W=0.6\lambda$ (where the minimum bulk gap shrinks to $0.130\lambda$), $168/200$ survive. Reporting this exact breakdown boundary avoids overclaiming infinite disorder immunity.
+  \item \textbf{Native Eshkol Dual-Number Autodiff and QGTL Critical Quantum Geometry.} Our native LLVM-compiled Eshkol script (\code{engines/eshkol/conduit\_autodiff.esk}) evaluates exact forward-mode derivatives of the bulk gap $\Delta(r) = 2\sqrt{2}(1-r)$ ($d\Delta/dr = -2.8284271247461903 = -2\sqrt{2}$) and localization length $\xi(r) = -1/\ln r$ ($d\xi/dr$ accelerating sharply from $1.852$ at $r=0.15$ to $16.111$ at $r=0.75$). Independently, our C driver linked directly against the unmodified MIT Tsotchke QGTL differential-geometry library (\code{third\_party/qgtl/}) evaluates the Provost--Vallee Fubini--Study metric~\cite{Provost1980} $g_{rr}(r)$ of the occupied BBH ground-state manifold across $r \in [0.1, 1.9]$ (Figure~\ref{fig:quantum}(a)): $g_{rr}$ rises smoothly in the topological phase ($0.008669$ at $r=0.20$) and erupts to $g_{rr} = 17.3195$ at the topological phase transition $r = 1.0000$---a \textbf{$1{,}997.89\times$} geometric susceptibility peak confirming the bulk gap closure.
+\end{enumerate}
+
+\section{Quandle/Rack Kink-Orbit Shielding, BCNW Sharpness, and Braided Quantum Transport}
+\label{sec:racks}
+
+When routing multiplexed quantum or photonic signals across switching junctions, crossings act as set-theoretic Yang--Baxter gates $r(x,y) = (y,\, x \op y)$ governed by a rack $(X,\op)$~\cite{FennRourke1992,Rump2005,Soloviev2000} (left self-distributivity $x \op (y \op z) = (x \op y) \op (x \op z)$ with bijective left translations $L_x$). Direct formalization of Issues~\#5 and~\#13 from~\cite{Pokulevskii2026} supplies an exact algebraic channel-shielding theory:
+
+\begin{itemize}
+  \item \textbf{Universal Kink Automorphism and Kink-Orbit Fibre Subrack.} In non-idempotent racks ($x \op x \neq x$), the naive point fibre $f^{-1}(b)$ of a rack epimorphism $f \colon X \to Q$ fails to be a subrack: \code{naive\_rack\_fibre\_not\_subrack} exhibits an explicit $\mathrm{Fin}\, 4 \to \mathrm{Fin}\, 2$ epimorphism where $0, 2 \in f^{-1}(0)$ yet $0 \op 2 = 1 \notin f^{-1}(0)$. However, Theorem~\ref{thm:rack-orbit}(1) proves for \emph{all} arbitrary racks (zero \code{Classical.choice}, zero axioms for the kink automorphism!) that $\kappa(x) = x \op x$ satisfies $L_{\kappa(x)} = L_x$ and is a constructive rack automorphism ($\kappa^{-1}(y) = L_y^{-1}(y)$), forcing the kink-orbit fibre $F_b^* = \{x \in X \mid \exists k \in \ZZ,\, f(x) = \kappa_Q^k(b)\}$ to be closed under $\op$ universally (\code{kink\_orbit\_fibre\_is\_subrack}).
+  \item \textbf{Zero Inter-Orbit Leakage Across Arbitrary Braid Words.} By structural induction over arbitrary Artin braid words $w \in B_m$, \code{braid\_word\_zero\_interorbit\_leakage} proves with \emph{zero axioms} that signals initialized in any orbit-closed channel subset $S \subseteq X$ never escape $S^m$ under any sequence of positive or inverse crossings.
+  \item \textbf{BCNW~Q5.7 Sharpness and MPL Separation.} For quandles with orbit series conditions~\cite{Bonatto2021}, \code{bcnw\_q57\_sharpness\_2\_eq\_1\_plus\_1} verifies that the order-$4$ non-idempotent rack $q_4^{\mathrm{sharp}}$ over $\mathrm{triv}_2$ attains exact orbit-series depth $2 = 1 + 1$ (Issue~\#13). Simultaneously, \code{derived\_rack\_depth\_separates\_from\_mpl} verifies on $\mathrm{Fin}\, 4$ that the canonical irretractable involutive Yang--Baxter solution $\mathrm{ybe4R}$ ($\mathrm{mpl} = \infty$) produces a strictly trivial Soloviev derived rack~\cite{Soloviev2000} $J \circ r \circ J^{-1}(x,y) = (y,x)$ (Issue~\#5 Task~6), rigorously separating derived-rack orbit depth from multipermutation level.
+\end{itemize}
+
+\subsection{Exhaustive Order-\texorpdfstring{$4$}{4} Zig Census, Moonlab WASM 6-Qubit Braiding, and QGTL Geodesics}
+
+Three independent computational engines cross-validate and quantify Theorem~\ref{thm:rack-orbit}:
+\begin{enumerate}
+  \item \textbf{Exhaustive Order-$4$ Rack Census (Zig~0.17.1 + C11/ASM).} Scanning all $24^4 = 331{,}776$ bijective-row tables on $\mathrm{Fin}\, 4$, our Zig engine classifies exactly \textbf{$114$} labeled racks ($36$ quandles, $78$ non-idempotent racks), verifies kink invariance $L_{\kappa(x)} = L_x$ on $114/114$ racks ($0$ failures), and computes the exact BCNW orbit-depth histogram $[8, 65, 41, 0, 0]$ ($\max\text{ depth} = 2$). Independently, C11 vs.\ x86-64 assembly verified $1{,}002$ rack kink tables with $0$ mismatches (including negative tamper rejection), and safe Rust independently enumerated all $13$ labeled order-$3$ racks ($5$ quandles).
+  \item \textbf{Tsotchke Moonlab WASM v1.2.1 ($6$-Qubit Statevector Simulation).} Using unmodified vendored MIT Moonlab WASM (\code{third\_party/moonlab/}), we simulated $200$ random $6$-qubit states ($3$ strands $\times$ $2$ qubits/strand) under the unitary Yang--Baxter $R$-matrices of $\mathrm{ybe4R}$ and $q_4^{\mathrm{sharp}}$ (Table~\ref{tab:quantum-stack}): both satisfied the braid relation $R_{12} R_{23} R_{12} = R_{23} R_{12} R_{23}$ to exact $0.000 \times 10^0$ norm error, whereas a single-entry tampered control immediately failed with error $0.7913$. Computing the exact Yang--Baxter $2$-cocycle nullspace~\cite{Carter2003} yields $\dim Z^2_{\YB}(\mathrm{ybe4R}) = 6$ (residual $0.0$); sweeping the $2$-cocycle phase $\theta \in [0, \pi]$ drives $4$-qubit bipartite von Neumann entanglement smoothly from $0$ to the exact maximal $2.0000$-bit bound at $\theta = \pi$ (Figure~\ref{fig:quantum}(b)), where Eshkol dual-number autodiff independently confirms the stationary point $dS_{L4}/d\theta(\pi) = 9.18\times 10^{-17}$. Running a $20$-step $6$-qubit braided conduit word initialized in the orbit-closed rack subspace $S = \{2, 3\}$ of $q_4^{\mathrm{sharp}}$ retains \textbf{$100.0000\%$} probability inside $S^3$ (leakage $1.11\times 10^{-16}$, machine epsilon), whereas an unshielded circular-crosstalk coupler ($\epsilon = 0.08$) drops to $77.19\%$ ($22.81\%$ crosstalk leakage).
+  \item \textbf{QGTL Differential Geometry Verification.} Linked against vendored MIT \code{third\_party/qgtl}, all $\binom{16}{2} = 120$ braided basis state pairs are orthogonal to exact $0.000\times 10^0$, and the parametric geodesic induced by non-fixed basis states $\lvert 0,2\rangle, \lvert 1,0\rangle$ recovers the exact analytic Fubini--Study metric $g_{tt} = 0.25$ to max error $6.862 \times 10^{-9}$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_moonlab_qgtl_quantum_geometry.pdf}
+\caption{(a)~QGTL Fubini--Study metric $g_{rr}(r)$ peaking $1{,}998\times$ at the BBH topological phase transition $r=1$; (b)~Moonlab WASM $4$-qubit Yang--Baxter $2$-cocycle entanglement reaching maximal $2.000$ bits at $\theta=\pi$ alongside $20$-step $6$-qubit rack-shielded ($100.0000\%$) vs.\ unshielded circular ($77.19\%$) retention; (c)~BSST entanglement-assisted capacity boost $C_{\mathrm{EA}}/C_{\mathrm{H}}$ approaching $d+1$ ($3\times, 5\times, 17\times$) under depolarizing noise.}
+\label{fig:quantum}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Rack census, Moonlab WASM $6$-qubit braiding, QGTL differential geometry, and Eshkol autodiff measurements.}
+\label{tab:quantum-stack}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{2.9cm} @{}}
+\toprule
+\textbf{Engine} & \textbf{Observable / Benchmark} & \textbf{Measured Result} & \textbf{Tier} \\
+\midrule
+Zig~0.17.1 & Order-$4$ rack census ($331{,}776$ tables) & $114$ racks ($36$ quandles, $78$ non-idem.); depth $[8,65,41]$ & \code{cert\_exact} \\
+Moonlab WASM & $200$ $6$-qubit braid checks ($\mathrm{ybe4R}$, $q_4^{\mathrm{sharp}}$) & $0.000\times 10^0$ err (tampered control: $0.7913$) & \code{numerical\_approx} \\
+Moonlab WASM & $2$-cocycle entanglement ($\dim Z^2_{\YB} = 6$) & $S(\rho_{AB}) = 2.000000$ bits at $\theta = \pi$ (res.\ $0.0$) & \code{numerical\_approx} \\
+Moonlab WASM & $20$-step $6$-qubit orbit shielding ($S=\{2,3\}$) & $100.0000\%$ ($1.11\times 10^{-16}$ leak) vs.\ $77.19\%$ circular & \code{numerical\_approx} \\
+QGTL (C11) & $120$ basis pairs; geodesic; BBH $g_{rr}$ peak & $0.000$ orth.\ dev; $g_{tt}=0.25 \pm 6.9\times 10^{-9}$; $1{,}997.89\times$ peak & \code{numerical\_approx} \\
+Eshkol LLVM & Dual-number BBH $d\Delta/dr$, $d\xi/dr$, $dS_{L4}/d\theta(\pi)$ & $-2\sqrt{2}$; $1.852 \to 16.111$; $9.18\times 10^{-17}$ & \code{numerical\_approx} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Synthetic-Dimension Capacity, Fabricable Blueprints, and Pre-Registered QRNG Null}
+\label{sec:capacity}
+
+\subsection{Zero-Error Superadditivity and BSST Entanglement-Assisted Boost}
+
+By coupling each of the four BBH topological hinges to an electro-optic modulator (EOM) generating an $M=64$ synthetic frequency-comb lattice~\cite{Yuan2018,Lustig2019} across $2$ chiral propagation directions (Theorem~\ref{thm:capacity}(1)), a single monolithic prism replaces dozens of circular wires with $4 \times 64 \times 2 = 512$ logical channels. Moreover, encoding across coupled conduit modes unlocks two strictly quantum/combinatorial capacity gains:
+\begin{itemize}
+  \item \textbf{Zero-Error Superadditivity (\code{lovasz\_c5\_zero\_error\_superadditivity}).} Even without entanglement, pairing symbols across two $C_5$-confusable channels lifts zero-error throughput from $\alpha(C_5) = 2$ to $\alpha(C_5 \boxtimes C_5) \ge 5 > 4$~\cite{Shannon1956,Lovasz1979}, strictly beating single-wire additive capacity.
+  \item \textbf{Entanglement-Assisted Depolarizing Boost.} By the Bennett--Shor--Smolin--Thapliyal theorem~\cite{Bennett2002}, shared entanglement boosts classical throughput over a $d$-dimensional depolarizing channel by $C_{\mathrm{EA}}/C_{\mathrm{H}} \to d+1$ in the high-noise limit ($\lambda \to 0$). Our C++23 evaluator (Figure~\ref{fig:quantum}(c)) confirms $C_{\mathrm{EA}}/C_{\mathrm{H}}$ climbing to $2.98\times$ ($d=2$), $4.81\times$ ($d=4$ quadirectional hinges, limit $5\times$), and $10.67\times$ ($d=16$ braided $4$-qubit blocks, limit $17\times$) at visibility $\lambda = 0.01$.
+\end{itemize}
+
+\subsection{Two Physically Buildable Hardware Blueprints (Unfabricated Design Specifications)}
+
+To demonstrate that this paradigm is grounded in existing cleanroom technology rather than science fiction, Table~\ref{tab:blueprints} specifies two fabricable implementations built directly from experimentally demonstrated photonic~\cite{Rechtsman2013,Mittal2019,Lustig2019} and microwave~\cite{Peterson2018} BBH platforms. We emphasize explicitly that both specifications are \textbf{analytical, simulation-backed designs not yet fabricated or experimentally tested in hardware}.
+
+\begin{table}[htbp]
+\centering
+\caption{Fabricable physical hardware specifications (unfabricated analytical and simulation-backed \code{design\_spec} blueprints) compared against a legacy $21$-wire circular copper cable.}
+\label{tab:blueprints}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{Metric} & \textbf{Legacy $21$-Wire Circular Copper Cable} & \textbf{Blueprint A: $\mathrm{Si}_3\mathrm{N}_4$/TFLN Photonic BBH Prism} & \textbf{Blueprint B: $6\,\mathrm{GHz}$ Cryo Superconducting BBH Bus} \\
+\midrule
+Cross-section & $21$ circular wires ($\eta = 76.12\%$, $23.88\%$ void) & Monolithic $32\,\mu\mathrm{m} \times 32\,\mu\mathrm{m}$ prism ($\eta = 100\%$) & Monolithic $8\times 8$ coupled CPW/resonator lattice ($256$ sites) \\
+Physical substrate & Annealed Cu ($1\,\mathrm{mm}$ rad, $99.74\%$ dead @ $10\,\mathrm{GHz}$) & Foundry $\mathrm{Si}_3\mathrm{N}_4$ + thin-film $\mathrm{LiNbO}_3$ EOM ring comb & Nb/Al superconducting resonators at $20\,\mathrm{mK}$ ($\pi$-flux via couplers) \\
+Transport channels & $21$ copper conductors & $4$ BBH hinges $\times$ $64$ comb lines $\times$ $2$ chiral $= 512$ ch & $4$ chiral quadrupole hinges ($S_{\mathrm{quad}}$ zero-backscatter routing) \\
+Isolation mechanism & $1/N^2$ dipole decay ($36.12\,\mathrm{dB}$ @ $N=8$) & Bulk gap $\Delta = 2\sqrt{2}|\lambda-\gamma|$ + rack-braid orbit shielding & Exponential BBH isolation: $93.88\,\mathrm{dB}$ @ $N=8, r=0.25$ ($+57.8\,\mathrm{dB}$) \\
+Analytical budget & Skin-limited GHz attenuation; $0\%$ PMD split & $12.8\,\mathrm{Tbps}$ (@ $25\,\mathrm{Gbps/ch}$); $12{,}500\,\mathrm{Tbps/mm}^2$ density & $200/200$ trials $<10^{-2}\lambda$ for $W \le 0.2\lambda$; $d=4$ BSST $5\times$ ceiling \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-Registered QRNG vs.\ PRNG Paired Benchmark (Honest Null Confirmation)}
+
+Before running any stochastic search experiments, \code{PREREGISTRATION.md} (committed prior to execution at commit \code{f27ac8c}) registered Experiment~3: testing whether OS hardware-entropy CSPRNG/QRNG seeding (Arm~B) outperforms deterministic PRNG seeding (Arm~A) on a $13$-disk circular-packing repulsion energy landscape over $N=40$ paired trials (cap $40{,}000$ steps, exact $10{,}000$-resample paired sign-flip permutation test with Holm--Bonferroni correction across raw and $\log(1+x)$ scales). Under the strict pre-registered cutoff ($E_{\mathrm{target}} = 20.6$), both arms converged to the exact discrete global minimum $E^* = 20.915385$ on all $80/80$ trials ($0$ threshold crossings, $p_{\mathrm{Holm}} = 1.000$). Logging \textbf{Deviation~D1} transparently in \code{DEVIATIONS.md} with calibrated target $E_{\mathrm{target}} = 20.92$ produced $40/40$ non-saturated hits in both arms: Arm~A mean $1{,}069.45$ steps ($\log 1p = 6.4911$) versus Arm~B mean $1{,}178.55$ steps ($\log 1p = 6.6086$), yielding $p_{\mathrm{perm,raw}} = 0.753$, $p_{\mathrm{perm},\log 1p} = 0.587$, $p_{\mathrm{Holm}} = 1.000$, Cohen's $d = 0.054$ (raw) / $0.087$ ($\log 1p$), Cliff's $\delta = 0.108$, and $95\%$ bootstrap CI $[-497.6, +736.3]$ steps. Both analyses cleanly confirm \textbf{\code{NULL\_CONFIRMED}}: physical-entropy seeding provides no optimization speed advantage over deterministic seeding on this packing landscape.
+
+\section{Six-Kernel Independent Verification, Limitations, and Attribution}
+\label{sec:verification}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_architecture_and_six_kernel_pipeline.pdf}
+\caption{(a)~Architectural transition from circular multi-wire cables to a monolithic space-filling Quadirectional BBH Topological Hinge Conduit coupled to an $M=64$ synthetic frequency-comb and rack-braid shield; (b)~Six-kernel independent Lean~4.35.0 verification wall-clock times ($88$ theorems, $54$ audited, $0$ \code{Classical.choice}, QRNG $p_{\mathrm{Holm}} = 1.00$).}
+\label{fig:pipeline}
+\end{figure}
+
+Every Lean~4.35.0 proof ($11$ files, $2{,}143$ lines, max $484$ lines/file, $100\%$ Palomar \code{module} headers, $88$ verified theorems, $0$ forbidden tokens) was checked independently by six distinct typecheckers (Table~\ref{tab:kernels}), paired with a statement-only Palomar \code{Challenge.lean} / \code{Solution.lean} contract, a live negative tamper test proving the kernel rejects \code{0 = 1 := rfl} (exit code~$1$), and a comprehensive \code{pytest} differential and regression suite.
+
+\begin{table}[htbp]
+\centering
+\caption{Six-kernel independent Lean~4.35.0 verification audit of \code{Solution} and \code{QuadConduit} ($88$ verified theorems, $54$ audited in \code{dist/AXIOMS.txt}: $10$ zero-axiom, $44$ strictly within \code{[propext, Quot.sound]}, $0$ \code{Classical.choice}).}
+\label{tab:kernels}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{\#} & \textbf{Independent Kernel / Audit} & \textbf{Mode / Scope} & \textbf{Verdict} & \textbf{Wall Time} \\
+\midrule
+1 & \code{lean.exe} (v4.35.0) & Full \code{lake build} ($11$ modules) & PASS ($88$ thms) & $0.2\,\mathrm{s}$ (incr.) \\
+2 & \code{leanchecker.exe} & \code{{-}{-}fresh Solution} / \code{QuadConduit} & PASS & $44.1\,\mathrm{s}$ / $42.0\,\mathrm{s}$ \\
+3 & \code{leanchecker-paranoid.exe} & \code{{-}{-}fresh Solution} & PASS & $51.2\,\mathrm{s}$ \\
+4 & \code{con-leche.exe} (verified Rust) & \code{{-}{-}verified} ($58{,}465$ decls) & PASS & $18.6\,\mathrm{s}$ \\
+5 & \code{con-ron.exe} (arena Rust) & \code{{-}{-}verified} ($58{,}465$ decls) & PASS & $11.2\,\mathrm{s}$ \\
+6 & \code{nanoda\_bin.exe} (independent Rust) & $59{,}905$ decls, $0$ TC errors & PASS & $40.6\,\mathrm{s}$ \\
+\midrule
+--- & \code{VerifyAxioms.lean} & $54$ audited thms ($10$ $0$-axiom) & PASS ($0$ \code{choice}) & $0.9\,\mathrm{s}$ \\
+--- & Live Negative Tamper Test & Rejects \code{0 = 1 := rfl} & PASS (rc $= 1$) & $0.8\,\mathrm{s}$ \\
+--- & Palomar \code{Challenge.lean} Contract & $11$ statement-only targets & PASS (rc $= 0$) & $0.8\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Real vs.\ Metaphor, Limitations, and Honest Boundaries}
+
+\begin{enumerate}
+  \item \textbf{Tight-Binding vs.\ Full Continuum Maxwell PDEs.} Our Lean proofs formalize exact discrete tight-binding BBH Hamiltonians over $\ZZ[i]$, algebraic rack braid invariants, and finite waveguide spectra; full $3$D dispersive Maxwell/FDTD loss modeling, nonlinear Kerr/Raman cross-phase modulation, and cryostat thermal budgets lie outside the Lean trust base and are required before tape-out.
+  \item \textbf{Unfabricated Hardware Specifications.} Blueprints~A and~B in Table~\ref{tab:blueprints} combine published material parameters and our verified simulations into physically fabricable specifications, but have \textbf{not} been fabricated or experimentally measured in a laboratory.
+  \item \textbf{Strong-Disorder Breakdown Boundary.} Chiral symmetry protects BBH hinge modes only while disorder remains small relative to the bulk gap ($200/200$ survival for $W \le 0.2\lambda$, degrading to $168/200$ at $W = 0.6\lambda$); moreover, on-site diagonal disorder breaking $\{\Gamma_5, H\} = 0$ shifts hinge energies out of mid-gap and must be minimized via high-Q resonator trimming.
+  \item \textbf{Open Mathematical Frontiers Preserved Honestly.} While Issue~\#113 multistep dominance is sharply settled and P{\'o}lya's square bound is verified up to $\Lambda \le 10{,}000$, exact global optimality of Euclidean circle packing at $n = 21$ and the general non-tiling P{\'o}lya conjecture remain \textbf{open}.
+  \item \textbf{Numerical Approximation \& Simulator Boundaries.} Moonlab WASM (classical CPU statevector, no physical quantum processor), QGTL finite-difference metrics, C++23 exact diagonalization, Eshkol dual numbers, and the QRNG benchmark are IEEE-754 double-precision evaluations explicitly separated from the Lean kernel trust base.
+  \item \textbf{Pre-Registered QRNG Null \& Deviation~D1.} Hardware CSPRNG/QRNG seeding showed no optimization benefit over deterministic seeding ($p_{\mathrm{Holm}} = 1.000$ under both strict and calibrated Deviation~D1 thresholds).
+\end{enumerate}
+
+\subsection{CRediT Attribution, AI-Assistance, Peer Review, and Availability}
+
+\textbf{Author Contributions \& AI Disclosure.} Alexander Stephen Donahue conceived the research program, set formal verification and integrity standards, directed the polyglot architecture, and supervised all validation passes. AI coding and theorem-proving assistance (Google DeepMind Antigravity / Gemini) assisted with Lean~4 proof engineering, polyglot engine implementation (Zig, Rust, C++23, C11, x86-64 assembly, Eshkol, Moonlab WASM, QGTL, Python), three systematic hardening cycles, and LaTeX typesetting. Every mathematical theorem rests solely on deterministic machine verification across six independent Lean~4 kernels and reproducible test suites, never on unverified AI prose.
+
+\textbf{Peer Review \& Conflict of Interest.} This manuscript is an independent preprint and has \textbf{not been peer reviewed}. The author declares no competing financial or non-financial interests and received no external grant funding.
+
+\textbf{Code and Data Availability.} All Lean~4 sources, native polyglot engines, vendored MIT Moonlab/QGTL snapshots, datasets, verbatim \code{dist/AXIOMS.txt}, verification reports, and SHA-256 manifests are archived in \code{quadirectional-topological-conduit} (\code{v1.0.0}) under Apache-2.0 (code) and CC-BY-4.0 (manuscript and figures).
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

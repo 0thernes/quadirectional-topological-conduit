@@ -1,0 +1,61 @@
+{
+  "tag": "numerical_approximation",
+  "engine": "cpp23_static_bbh_helmholtz_bsst",
+  "bbh_clean_scaling": [
+    {"N": 4, "sites": 64, "r_gamma_over_lambda": 0.2500000000, "max_hinge_abs_E": 5.1792961943e-03, "theory_r_pow_Nm1": 1.5625000000e-02, "bulk_edge_E": 0.8537680323, "avg_4corner_weight": 0.8794529551, "hinge_isolation_dB": 45.7145850356, "classical_1_over_N2_dB": 24.0823996531},
+    {"N": 6, "sites": 144, "r_gamma_over_lambda": 0.2500000000, "max_hinge_abs_E": 3.2368790388e-04, "theory_r_pow_Nm1": 9.7656250000e-04, "bulk_edge_E": 0.7978202795, "avg_4corner_weight": 0.8789087777, "hinge_isolation_dB": 69.7974705949, "classical_1_over_N2_dB": 31.1260500153},
+    {"N": 8, "sites": 256, "r_gamma_over_lambda": 0.2500000000, "max_hinge_abs_E": 2.0230487322e-05, "theory_r_pow_Nm1": 6.1035156250e-05, "bulk_edge_E": 0.7769726404, "avg_4corner_weight": 0.8789062614, "hinge_isolation_dB": 93.8798731122, "classical_1_over_N2_dB": 36.1235994797},
+    {"N": 6, "sites": 144, "r_gamma_over_lambda": 0.1500000000, "max_hinge_abs_E": 1.5746328903e-05, "theory_r_pow_Nm1": 7.5937500000e-05, "bulk_edge_E": 0.8745977379, "avg_4corner_weight": 0.9555062632, "hinge_isolation_dB": 96.0564136286, "classical_1_over_N2_dB": 31.1260500153},
+    {"N": 6, "sites": 144, "r_gamma_over_lambda": 0.5000000000, "max_hinge_abs_E": 1.6590058375e-02, "theory_r_pow_Nm1": 3.1250000000e-02, "bulk_edge_E": 0.6509720597, "avg_4corner_weight": 0.5651236477, "hinge_isolation_dB": 35.6030417164, "classical_1_over_N2_dB": 31.1260500153},
+    {"N": 6, "sites": 144, "r_gamma_over_lambda": 1.0000000000, "max_hinge_abs_E": 3.4092921596e-01, "theory_r_pow_Nm1": 1.0000000000e+00, "bulk_edge_E": 0.7490626601, "avg_4corner_weight": 0.1029408518, "hinge_isolation_dB": 9.3467156054, "classical_1_over_N2_dB": 31.1260500153},
+    {"N": 6, "sites": 144, "r_gamma_over_lambda": 1.2500000000, "max_hinge_abs_E": 6.3063901357e-01, "theory_r_pow_Nm1": 3.0517578125e+00, "bulk_edge_E": 0.9799261894, "avg_4corner_weight": 0.0564091470, "hinge_isolation_dB": 4.0043833152, "classical_1_over_N2_dB": 31.1260500153}
+  ],
+  "bbh_disorder_experiment_N6_r025_K200": [
+    {"W_over_lambda": 0.0000000000, "K_trials": 200, "mean_max_hinge_abs_E": 3.2368790388e-04, "worst_max_hinge_abs_E": 3.2368790388e-04, "min_bulk_edge_E": 0.7978202795, "protected_under_1e_2_count": 200},
+    {"W_over_lambda": 0.1000000000, "K_trials": 200, "mean_max_hinge_abs_E": 4.4593777684e-04, "worst_max_hinge_abs_E": 1.1289612229e-03, "min_bulk_edge_E": 0.6809259282, "protected_under_1e_2_count": 200},
+    {"W_over_lambda": 0.2000000000, "K_trials": 200, "mean_max_hinge_abs_E": 5.8257484826e-04, "worst_max_hinge_abs_E": 3.2615597897e-03, "min_bulk_edge_E": 0.5598560391, "protected_under_1e_2_count": 200},
+    {"W_over_lambda": 0.4000000000, "K_trials": 200, "mean_max_hinge_abs_E": 1.4767675037e-03, "worst_max_hinge_abs_E": 1.7317120136e-02, "min_bulk_edge_E": 0.3343550542, "protected_under_1e_2_count": 196},
+    {"W_over_lambda": 0.6000000000, "K_trials": 200, "mean_max_hinge_abs_E": 5.9098745307e-03, "worst_max_hinge_abs_E": 9.2052139243e-02, "min_bulk_edge_E": 0.1299805427, "protected_under_1e_2_count": 168}
+  ],
+  "equal_area_helmholtz_cavities": [
+    {"shape": "circular_disk", "grid_nodes": 137, "area_eff": 0.9898250000, "eig1": 16.1400893598, "eig2": 40.4805166338, "eig3": 40.4805166338, "eig4": 70.7589979318, "pmd_split_e3_e2_pct": 0.0000000000},
+    {"shape": "symmetric_square", "grid_nodes": 121, "area_eff": 0.8742250000, "eig1": 16.4919000761, "eig2": 40.6678023222, "eig3": 40.6678023222, "eig4": 64.8437045683, "pmd_split_e3_e2_pct": 0.0000000000},
+    {"shape": "noncircular_rect_3_2", "grid_nodes": 135, "area_eff": 0.9753750000, "eig1": 18.4027148914, "eig2": 33.7672668223, "eig3": 56.7533858099, "eig4": 58.7179452786, "pmd_split_e3_e2_pct": 68.0721928388}
+  ],
+  "bsst_capacity_curves": [
+    {"d": 2, "visibility_lambda": 0.0100000000, "C_Holevo_bits": 0.0000721360, "C_EA_bits": 0.0002149864, "ratio_CEA_over_CH": 2.9802944459, "asymptotic_limit_d_plus_1": 3},
+    {"d": 2, "visibility_lambda": 0.1000000000, "C_Holevo_bits": 0.0072255460, "C_EA_bits": 0.0204141895, "ratio_CEA_over_CH": 2.8252798401, "asymptotic_limit_d_plus_1": 3},
+    {"d": 2, "visibility_lambda": 0.2500000000, "C_Holevo_bits": 0.0455659971, "C_EA_bits": 0.1197591851, "ratio_CEA_over_CH": 2.6282577523, "asymptotic_limit_d_plus_1": 3},
+    {"d": 2, "visibility_lambda": 0.5000000000, "C_Holevo_bits": 0.1887218755, "C_EA_bits": 0.4512050593, "ratio_CEA_over_CH": 2.3908466256, "asymptotic_limit_d_plus_1": 3},
+    {"d": 2, "visibility_lambda": 0.7500000000, "C_Holevo_bits": 0.4564355568, "C_EA_bits": 1.0066072710, "ratio_CEA_over_CH": 2.2053655899, "asymptotic_limit_d_plus_1": 3},
+    {"d": 2, "visibility_lambda": 0.9000000000, "C_Holevo_bits": 0.7136030429, "C_EA_bits": 1.4968162683, "ratio_CEA_over_CH": 2.0975474856, "asymptotic_limit_d_plus_1": 3},
+    {"d": 2, "visibility_lambda": 0.9900000000, "C_Holevo_bits": 0.9545853077, "C_EA_bits": 1.9243915434, "ratio_CEA_over_CH": 2.0159450684, "asymptotic_limit_d_plus_1": 3},
+    {"d": 4, "visibility_lambda": 0.0100000000, "C_Holevo_bits": 0.0002149864, "C_EA_bits": 0.0010350206, "ratio_CEA_over_CH": 4.8143544197, "asymptotic_limit_d_plus_1": 5},
+    {"d": 4, "visibility_lambda": 0.1000000000, "C_Holevo_bits": 0.0204141895, "C_EA_bits": 0.0782986547, "ratio_CEA_over_CH": 3.8355015173, "asymptotic_limit_d_plus_1": 5},
+    {"d": 4, "visibility_lambda": 0.2500000000, "C_Holevo_bits": 0.1197591851, "C_EA_bits": 0.3755302389, "ratio_CEA_over_CH": 3.1357113753, "asymptotic_limit_d_plus_1": 5},
+    {"d": 4, "visibility_lambda": 0.5000000000, "C_Holevo_bits": 0.4512050593, "C_EA_bits": 1.1714646344, "ratio_CEA_over_CH": 2.5963020810, "asymptotic_limit_d_plus_1": 5},
+    {"d": 4, "visibility_lambda": 0.7500000000, "C_Holevo_bits": 1.0066072710, "C_EA_bits": 2.2987622244, "ratio_CEA_over_CH": 2.2836733756, "asymptotic_limit_d_plus_1": 5},
+    {"d": 4, "visibility_lambda": 0.9000000000, "C_Holevo_bits": 1.4968162683, "C_EA_bits": 3.1848645179, "ratio_CEA_over_CH": 2.1277591548, "asymptotic_limit_d_plus_1": 5},
+    {"d": 4, "visibility_lambda": 0.9900000000, "C_Holevo_bits": 1.9243915434, "C_EA_bits": 3.8867521810, "ratio_CEA_over_CH": 2.0197304412, "asymptotic_limit_d_plus_1": 5},
+    {"d": 16, "visibility_lambda": 0.0100000000, "C_Holevo_bits": 0.0010350206, "C_EA_bits": 0.0110482077, "ratio_CEA_over_CH": 10.6743838446, "asymptotic_limit_d_plus_1": 17},
+    {"d": 16, "visibility_lambda": 0.1000000000, "C_Holevo_bits": 0.0782986547, "C_EA_bits": 0.3531452426, "ratio_CEA_over_CH": 4.5102338449, "asymptotic_limit_d_plus_1": 17},
+    {"d": 16, "visibility_lambda": 0.2500000000, "C_Holevo_bits": 0.3755302389, "C_EA_bits": 1.2117672457, "ratio_CEA_over_CH": 3.2268166987, "asymptotic_limit_d_plus_1": 17},
+    {"d": 16, "visibility_lambda": 0.5000000000, "C_Holevo_bits": 1.1714646344, "C_EA_bits": 3.0184482600, "ratio_CEA_over_CH": 2.5766448012, "asymptotic_limit_d_plus_1": 17},
+    {"d": 16, "visibility_lambda": 0.7500000000, "C_Holevo_bits": 2.2987622244, "C_EA_bits": 5.1994919892, "ratio_CEA_over_CH": 2.2618659442, "asymptotic_limit_d_plus_1": 17},
+    {"d": 16, "visibility_lambda": 0.9000000000, "C_Holevo_bits": 3.1848645179, "C_EA_bits": 6.7359313334, "ratio_CEA_over_CH": 2.1149820645, "asymptotic_limit_d_plus_1": 17},
+    {"d": 16, "visibility_lambda": 0.9900000000, "C_Holevo_bits": 3.8867521810, "C_EA_bits": 7.8398346797, "ratio_CEA_over_CH": 2.0170657440, "asymptotic_limit_d_plus_1": 17}
+  ],
+  "hardware_blueprint_budgets": {
+    "epistemic_note": "Analytical/simulation-backed fabricable design specification; not yet fabricated in a cleanroom.",
+    "copper_1mm_wire_skin_depth_10GHz_um": 0.6519240484,
+    "copper_1mm_active_area_pct_10GHz": 0.2605996174,
+    "copper_1mm_skin_depth_100GHz_um": 0.2061564855,
+    "copper_1mm_active_area_pct_100GHz": 0.0824455940,
+    "si3n4_tfln_prism_channels": 512,
+    "si3n4_tfln_prism_width_um": 32.0,
+    "si3n4_tfln_aggregate_bandwidth_Tbps_at_25Gbps_per_ch": 12.8,
+    "si3n4_tfln_spatial_density_Tbps_per_mm2": 12500.0,
+    "cryo_6GHz_bbh_bus_hinges": 4,
+    "cryo_6GHz_bbh_isolation_dB_N8_r025": 93.8798731122
+  }
+}

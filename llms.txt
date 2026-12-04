@@ -1,0 +1,14 @@
+# quadirectional-topological-conduit
+
+> Beyond Circles in Circles: Tropical Parent-State Dominance, Quadirectional Topological Hinge Conduits, and Quandle-Braided Synthetic-Dimension Quantum Transport (v1.0.0, Alexander Stephen Donahue, Preprint — Not peer reviewed).
+
+## Key Files
+- [README.md](README.md): Overview, figures, 6-kernel verification table, verbatim `#print axioms`
+- [CLAIMS.md](CLAIMS.md): Claim-by-claim epistemic verification matrix (C01–C13)
+- [LIMITATIONS.md](LIMITATIONS.md): Honest scope boundaries, unfabricated blueprints, open frontiers
+- [REPLICATION.md](REPLICATION.md): Full clean-machine build and verification steps
+- [paper/main.tex](paper/main.tex): 15-page AMS-LaTeX preprint (0 warnings, 21 live-verified DOIs)
+- [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Line-by-line mapping between informal claims and 88 Lean 4.35.0 theorems
+- [dist/AXIOMS.txt](dist/AXIOMS.txt): Verbatim `#print axioms` for 54 audited declarations (0 `Classical.choice`, 10 zero-axiom)
+- [dist/six_kernel_report.json](dist/six_kernel_report.json): 6/6 independent kernel pass report + live negative tamper rejection
+- [repo.yaml](repo.yaml): Build Standard for LLMs v1.2.0 compliance manifest

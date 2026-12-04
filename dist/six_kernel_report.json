@@ -1,0 +1,92 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "static_scan": {
+    "lean_file_count": 11,
+    "total_lean_lines": 2143,
+    "max_lines_per_file": 484,
+    "max_lines_file": "QuadConduit/TropicalDominance.lean",
+    "palomar_10k_line_cap_ok": true,
+    "palomar_module_headers_ok": true,
+    "missing_module_headers": [],
+    "challenge_lines": 144,
+    "challenge_bytes": 6714,
+    "palomar_challenge_cap_ok": true,
+    "total_verified_theorems": 88,
+    "forbidden_token_violations": [],
+    "theorem_counts": {
+      "QuadConduit/AdversarialTests.lean": 6,
+      "QuadConduit/BBHQuadrupole.lean": 12,
+      "QuadConduit/NonVacuity.lean": 4,
+      "QuadConduit/PackingAndPolya.lean": 12,
+      "QuadConduit/RackKinkOrbit.lean": 18,
+      "QuadConduit/SyntheticCapacity.lean": 4,
+      "QuadConduit/TropicalDominance.lean": 21,
+      "QuadConduit.lean": 0,
+      "Solution.lean": 11,
+      "VerifyAxioms.lean": 0
+    }
+  },
+  "kernels": {
+    "kernel_1_lean_4_35_0": {
+      "status": "PASS",
+      "seconds": 0.179,
+      "verified_theorems": 88
+    },
+    "axioms_audit": {
+      "status": "PASS",
+      "audited_count": 54,
+      "zero_axiom_count": 10,
+      "permitted_axioms_enforced": [
+        "Quot.sound",
+        "propext"
+      ],
+      "classical_choice_used": false
+    },
+    "kernel_2_leanchecker_Solution": {
+      "status": "PASS",
+      "seconds": 44.124,
+      "mode": "--fresh"
+    },
+    "kernel_2b_leanchecker_QuadConduit": {
+      "status": "PASS",
+      "seconds": 42.046,
+      "mode": "--fresh"
+    },
+    "kernel_3_leanchecker_paranoid_Solution": {
+      "status": "PASS",
+      "seconds": 51.164,
+      "mode": "--fresh"
+    },
+    "leanexport": {
+      "status": "PASS",
+      "bytes": 351909479,
+      "seconds": 12.527
+    },
+    "kernel_4_con_leche_verified": {
+      "status": "PASS",
+      "seconds": 18.599,
+      "output": "con-leche: accepted 58465 declarations (--verified)"
+    },
+    "kernel_5_con_ron_verified": {
+      "status": "PASS",
+      "seconds": 11.218,
+      "output": "con-ron: accepted 58465 declarations (--verified)"
+    },
+    "kernel_6_nanoda_bin": {
+      "status": "PASS",
+      "seconds": 40.645,
+      "output": "Checked 59905 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "negative_tamper_test": {
+      "status": "PASS",
+      "rejected_with_rc": 1,
+      "seconds": 0.835
+    },
+    "challenge_typecheck": {
+      "status": "PASS",
+      "seconds": 0.842
+    }
+  },
+  "independent_kernels_passed": 6,
+  "all_passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "engine": "zig_0.17.1_release_fast",
+  "tropical_dominance_compression": [
+    {"n": 4, "pool_size": 400, "pareto_survivors": 142, "pruned_count": 258, "pruned_pct": 64.50},
+    {"n": 6, "pool_size": 400, "pareto_survivors": 309, "pruned_count": 91, "pruned_pct": 22.75},
+    {"n": 8, "pool_size": 400, "pareto_survivors": 386, "pruned_count": 14, "pruned_pct": 3.50},
+    {"n": 10, "pool_size": 400, "pareto_survivors": 399, "pruned_count": 1, "pruned_pct": 0.25},
+    {"n": 12, "pool_size": 400, "pareto_survivors": 400, "pruned_count": 0, "pruned_pct": 0.00}
+  ],
+  "order4_exhaustive_rack_census": {
+    "candidate_tables_scanned": 331776,
+    "total_labeled_racks": 114,
+    "total_labeled_quandles": 36,
+    "non_idempotent_racks": 78,
+    "kink_invariance_verified": 114,
+    "kink_invariance_failures": 0,
+    "max_orbit_depth": 2,
+    "orbit_depth_histogram": [8, 65, 41, 0, 0]
+  }
+}

@@ -1,0 +1,44 @@
+schema_version: "1.0"
+project_name: "quadirectional-topological-conduit"
+title: "Beyond Circles in Circles: Tropical Parent-State Dominance, Quadirectional Topological Hinge Conduits, and Quandle-Braided Synthetic-Dimension Quantum Transport"
+version: "1.0.0"
+date: "2026-12-03"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+license:
+  code: "Apache-2.0"
+  documentation: "CC-BY-4.0"
+toolchain:
+  lean: "leanprover/lean4:v4.35.0"
+  mathlib: false
+  permitted_axioms: ["propext", "Quot.sound"]
+  classical_choice_used: false
+palomar:
+  challenge_module: "Challenge"
+  solution_module: "Solution"
+  comparator_config: "lean/comparator.json"
+  module_headers_all_files: true
+  max_lines_per_file_cap: 10000
+  challenge_max_lines_cap: 1000
+  challenge_max_bytes_cap: 102400
+origin:
+  ai_assisted: true
+  disclosure: "AI-assisted formalization, proof discovery, polyglot engineering, and manuscript drafting under human direction, verification, and editorial responsibility by Alexander Stephen Donahue."
+sources:
+  - "D. Pokulevskii, quandle-orbit-series Issues #5, #13, #14, #93, #113 (https://github.com/555tery/quandle-orbit-series)"
+  - "W. A. Benalcazar, B. A. Bernevig, T. L. Hughes, Quantized electric multipole insulators, Science 357 (2017), 61-66"
+  - "M. Bonatto, A. S. Crans, T. Nasybullov, G. T. Whitney, Quandles with orbit series conditions, J. Algebra 567 (2021), 284-309"
+  - "G. Polya, On the eigenvalues of vibrating membranes, Proc. London Math. Soc. (3) 11 (1961), 419-433"
+  - "L. Lovasz, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory 25 (1979), 1-7"
+  - "C. H. Bennett, P. W. Shor, J. A. Smolin, A. V. Thapliyal, Entanglement-assisted capacity of a quantum channel, IEEE Trans. Inform. Theory 48 (2002), 2637-2655"
+automation_methods:
+  - "Zero-Mathlib Lean 4.35.0 constructive proofs verified across 6 independent kernels (lean, leanchecker, leanchecker-paranoid, con-leche --verified, con-ron --verified, nanoda_bin)"
+  - "Differential polyglot verification in Zig 0.17.1, safe Rust 1.94.1, ISO C11, x86-64 GNU Assembly, C++23, Eshkol, Tsotchke Moonlab WASM, and Tsotchke QGTL"
+limitations:
+  - "0 / 1,900 external grand Mega-Atlas problems are claimed retired; Pólya's conjecture is formalized strictly for the square domain (general non-tiling domains remain open)."
+  - "Physical Si3N4/TFLN photonic and cryogenic superconducting microwave conduit blueprints are analytical and simulation-backed designs, not cleanroom-fabricated prototypes."
+  - "Float64 simulations (Moonlab, QGTL, Eshkol, C++23 disorder transfer matrices) are explicitly tagged numerical_approximation and lie outside the Lean formal trust base."
+review_status: "Not peer reviewed (preprint; 3 internal hardening cycles and 10-pass self-audit completed)"

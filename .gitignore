@@ -16,17 +16,11 @@ engines/zig_tropical/zig-out/
 *.exe
 
 # Python & LaTeX intermediates
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-paper/build/*.aux
-paper/build/*.bbl
-paper/build/*.blg
-paper/build/*.log
-paper/build/*.out
-paper/build/*.toc
-paper/build/*.fls
-paper/build/*.fdb_latexmk
+paper/build/
 
 # OS / editor noise
 .DS_Store

@@ -1,0 +1,19 @@
+name = "quad_conduit"
+version = "1.0.0"
+defaultTargets = ["QuadConduit", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "QuadConduit"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

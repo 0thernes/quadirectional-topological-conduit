@@ -1,0 +1,54 @@
+'QuadConduit.Tropical.tropical_feasibility_iff_diag_nonpos' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Tropical.oneStep_insertion_feasible_iff' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Tropical.multistep_same_radius_dominance_all_k' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Tropical.cross_radius_dominance_refutation' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Tropical.universal_multiradius_dominance' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Tropical.gauge_shift_invariance' depends on axioms: [propext, Quot.sound]
+'QuadConduit.PackingPolya.thue_hexagonal_ceiling_rational_bound' does not depend on any axioms
+'QuadConduit.PackingPolya.finite_circle_packing_deficits' does not depend on any axioms
+'QuadConduit.PackingPolya.isqrt_spec' depends on axioms: [propext, Quot.sound]
+'QuadConduit.PackingPolya.polya_square_cell_inside_quarter_disk' depends on axioms: [propext]
+'QuadConduit.PackingPolya.polya_unit_cells_disjoint' depends on axioms: [propext, Quot.sound]
+'QuadConduit.PackingPolya.polya_square_exact_all_up_to_300' depends on axioms: [propext, Quot.sound]
+'QuadConduit.PackingPolya.noncircular_rect_splits_pmd_degeneracy' depends on axioms: [propext, Quot.sound]
+'QuadConduit.PackingPolya.skin_depth_area_collapse' depends on axioms: [propext, Quot.sound]
+'QuadConduit.PackingPolya.skin_depth_ghz_dead_metal_bound' depends on axioms: [propext, Quot.sound]
+'QuadConduit.BBH.bbh_clifford_hermitian_and_anticomm' depends on axioms: [propext]
+'QuadConduit.BBH.bbh_chiral_anticommutation' depends on axioms: [propext, Quot.sound]
+'QuadConduit.BBH.bbh_hamiltonian_sq_exact' depends on axioms: [propext, Quot.sound]
+'QuadConduit.BBH.bbh_bulk_gap_lower_bound' depends on axioms: [propext, Quot.sound]
+'QuadConduit.BBH.bbh_exact_corner_hinge_zero_mode' depends on axioms: [propext, Quot.sound]
+'QuadConduit.BBH.bbh_exponential_beats_algebraic_all_N' depends on axioms: [propext, Quot.sound]
+'QuadConduit.BBH.quadirectional_scattering_unitary_zero_backscatter' depends on axioms: [propext]
+'QuadConduit.RackOrbit.rack_kink_left_translation_eq' does not depend on any axioms
+'QuadConduit.RackOrbit.rack_kink_is_automorphism' does not depend on any axioms
+'QuadConduit.RackOrbit.kink_orbit_fibre_is_subrack' depends on axioms: [propext, Quot.sound]
+'QuadConduit.RackOrbit.naive_rack_fibre_not_subrack' depends on axioms: [propext]
+'QuadConduit.RackOrbit.braid_word_zero_interorbit_leakage' does not depend on any axioms
+'QuadConduit.RackOrbit.bcnw_q57_sharpness_2_eq_1_plus_1' depends on axioms: [propext]
+'QuadConduit.RackOrbit.derived_rack_depth_separates_from_mpl' depends on axioms: [propext]
+'QuadConduit.Capacity.synthetic_conduit_beats_circular_cable' does not depend on any axioms
+'QuadConduit.Capacity.lovasz_c5_zero_error_superadditivity' depends on axioms: [propext]
+'QuadConduit.Capacity.bsst_depolarizing_quadratic_advantage' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Capacity.bsst_quadirectional_and_4qubit_boosts' does not depend on any axioms
+'QuadConduit.Challenge.tropical_feasibility_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.multistep_same_radius_dominance_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.cross_radius_dominance_refutation_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.polya_and_noncircular_pmd_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.bbh_clifford_and_gap_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.bbh_hinge_mode_and_isolation_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.quadirectional_scattering_contract' depends on axioms: [propext]
+'QuadConduit.Challenge.rack_kink_orbit_fibre_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Challenge.braid_word_shielding_contract' does not depend on any axioms
+'QuadConduit.Challenge.rack_sharpness_and_mpl_separation_contract' depends on axioms: [propext]
+'QuadConduit.Challenge.zero_error_superadditivity_and_bsst_contract' depends on axioms: [propext, Quot.sound]
+'QuadConduit.NonVacuity.nv_tropical_multistep_dominance_k2' depends on axioms: [propext, Quot.sound]
+'QuadConduit.NonVacuity.nv_bbh_topological_phase_witness' does not depend on any axioms
+'QuadConduit.NonVacuity.nv_braid_shielding_witness' depends on axioms: [propext]
+'QuadConduit.NonVacuity.nv_kink_orbit_fibre_nonempty' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Adversarial.adv_positive_cycle_infeasible' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Adversarial.adv_bbh_gap_closes_at_critical_point' depends on axioms: [propext, Quot.sound]
+'QuadConduit.Adversarial.adv_square_waveguide_has_pmd_degeneracy' does not depend on any axioms
+'QuadConduit.Adversarial.adv_squad_not_reciprocal' depends on axioms: [propext]
+'QuadConduit.Adversarial.adv_c5_no_3_independent_symbols' depends on axioms: [propext]
+'QuadConduit.Adversarial.adv_naive_rack_fibre_fails' depends on axioms: [propext]

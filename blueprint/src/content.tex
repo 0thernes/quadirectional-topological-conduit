@@ -1,0 +1,115 @@
+% Leanblueprint dependency graph for quadirectional-topological-conduit v1.0.0
+% Every node marked \leanok is verified across 6 independent Lean 4.35.0 kernels with 0 Classical.choice.
+
+\section{Max-Plus Tropical Closure and Issue \#113 Multistep Dominance}
+
+\begin{theorem}[Tropical Feasibility Equivalence]
+\label{thm:bp-tropical-feas}
+\lean{QuadConduit.Tropical.tropical_feasibility_iff_diag_nonpos}
+\leanok
+For every weighted directed graph $W$ on $\mathrm{Fin}(n+1)$ with Floyd--Warshall closure $D$, a potential $\theta$ satisfies $\theta_j - \theta_i \ge W_{ij}$ iff $\forall i,\, D_{ii} \le 0$.
+\end{theorem}
+
+\begin{theorem}[One-Step Boundary Insertion Criterion]
+\label{thm:bp-onestep}
+\lean{QuadConduit.Tropical.oneStep_insertion_feasible_iff}
+\uses{thm:bp-tropical-feas}
+\leanok
+A boundary insertion $(w_{\mathrm{in}}, w_{\mathrm{out}})$ into $(W, D)$ is feasible iff $\forall j, i,\, A_{ji} \le 0$.
+\end{theorem}
+
+\begin{theorem}[All-$k$ Same-Radius Multistep Dominance]
+\label{thm:bp-multistep}
+\lean{QuadConduit.Tropical.multistep_same_radius_dominance_all_k}
+\uses{thm:bp-tropical-feas,thm:bp-onestep}
+\leanok
+Entrywise $A_b(Y) \le A_b(X)$ preserves $k$-step same-radius boundary feasibility for all $k \ge 1$ reusing identical boundary potentials $\psi$.
+\end{theorem}
+
+\begin{theorem}[Cross-Radius Dominance Refutation]
+\label{thm:bp-cross-radius}
+\lean{QuadConduit.Tropical.cross_radius_dominance_refutation}
+\uses{thm:bp-tropical-feas}
+\leanok
+Same-radius dominance $A_b(Y) \le A_b(X)$ fails to preserve feasibility at $b' \neq b$ (minimal $n=2$ witness).
+\end{theorem}
+
+\begin{theorem}[Universal Multi-Radius Dominance]
+\label{thm:bp-multi-radius}
+\lean{QuadConduit.Tropical.universal_multiradius_dominance}
+\uses{thm:bp-tropical-feas}
+\leanok
+Entrywise $D_Y \le D_X$ paired with separation domination preserves all $k$-step mixed-radius insertions.
+\end{theorem}
+
+\section{Packing Deficits, P{\'o}lya Square Waveguide, PMD Lift, and Skin Depth}
+
+\begin{theorem}[Thue Ceiling and Finite Deficits]
+\label{thm:bp-thue}
+\lean{QuadConduit.PackingPolya.thue_hexagonal_ceiling_rational_bound,QuadConduit.PackingPolya.finite_circle_packing_deficits}
+\leanok
+Exact rational bounds $\pi/(2\sqrt{3}) < 907/1000 < 1$ and finite deficits at $n = 2, 7, 21$.
+\end{theorem}
+
+\begin{theorem}[P{\'o}lya 1954 Square Waveguide Bound]
+\label{thm:bp-polya}
+\lean{QuadConduit.PackingPolya.polya_square_cell_inside_quarter_disk,QuadConduit.PackingPolya.polya_unit_cells_disjoint,QuadConduit.PackingPolya.polya_square_exact_all_up_to_300}
+\leanok
+Disjoint unit-square quarter-disk inclusion for all $\Lambda \in \mathbb{N}$ and exact $10{,}000 N_\square(\Lambda) \le 7{,}853 \Lambda$ for all $\Lambda \le 300$.
+\end{theorem}
+
+\begin{theorem}[Non-Circular $3{:}2$ PMD Degeneracy Lift and Skin Collapse]
+\label{thm:bp-pmd-skin}
+\lean{QuadConduit.PackingPolya.noncircular_rect_splits_pmd_degeneracy,QuadConduit.PackingPolya.skin_depth_area_collapse,QuadConduit.PackingPolya.skin_depth_ghz_dead_metal_bound}
+\leanok
+$3{:}2$ prism lifts $1{:}1$ PMD degeneracy ($13 < 25 < 40 < 45$); solid-wire conducting area fraction collapses below $2\%$ for $100\delta \le R$.
+\end{theorem}
+
+\section{Quadirectional BBH Topological Hinge Conduit}
+
+\begin{theorem}[BBH $\mathbb{Z}[i]$ Clifford Algebra, Chiral Symmetry, and Bulk Gap]
+\label{thm:bp-bbh-cliff}
+\lean{QuadConduit.BBH.bbh_clifford_hermitian_and_anticomm,QuadConduit.BBH.bbh_chiral_anticommutation,QuadConduit.BBH.bbh_hamiltonian_sq_exact,QuadConduit.BBH.bbh_bulk_gap_lower_bound}
+\leanok
+Exact $\mathbb{Z}[i]$ anticommutation $\{\Gamma_a,\Gamma_b\} = 2\delta_{ab}I_4$, $\{\Gamma_5,H\}=0$, $H^2=(\sum d_a^2)I_4$, and $E^2 \ge 2(\lambda-\gamma)^2 S^2$.
+\end{theorem}
+
+\begin{theorem}[Exact Corner Hinge Zero Mode and Exponential Isolation]
+\label{thm:bp-bbh-hinge}
+\lean{QuadConduit.BBH.bbh_exact_corner_hinge_zero_mode,QuadConduit.BBH.bbh_exponential_beats_algebraic_all_N}
+\uses{thm:bp-bbh-cliff}
+\leanok
+Exact open-quadrant zero-energy eigenstate $\psi_A(x,y) = (-\gamma)^{x+y}\lambda^{M-x-y}$ and $\forall N \ge 3,\, N^2 < 4^{N-1}$.
+\end{theorem}
+
+\begin{theorem}[Quadirectional Non-Reciprocal Zero-Backscattering Circulator]
+\label{thm:bp-squad}
+\lean{QuadConduit.BBH.quadirectional_scattering_unitary_zero_backscatter}
+\leanok
+Exact $4\times 4$ unitary matrix $S_{\mathrm{quad}}$ with $S_{ii} = 0$, $S^4 = I_4$, $S^2 \neq I_4$, and $S^\top \neq S$.
+\end{theorem}
+
+\section{Rack Kink-Orbit Shielding, BCNW Sharpness, and Capacity}
+
+\begin{theorem}[Universal Kink Automorphism and Kink-Orbit Fibre Subrack]
+\label{thm:bp-rack-kink}
+\lean{QuadConduit.RackOrbit.rack_kink_left_translation_eq,QuadConduit.RackOrbit.rack_kink_is_automorphism,QuadConduit.RackOrbit.kink_orbit_fibre_is_subrack,QuadConduit.RackOrbit.naive_rack_fibre_not_subrack}
+\leanok
+For all racks, $\kappa(x) = x \triangleright x$ is a constructive automorphism with $L_{\kappa(x)} = L_x$; naive fibres fail while kink-orbit fibres $F_b^*$ are always subracks.
+\end{theorem}
+
+\begin{theorem}[Zero Inter-Orbit Braid Leakage, BCNW Sharpness, and MPL Separation]
+\label{thm:bp-braid-shield}
+\lean{QuadConduit.RackOrbit.braid_word_zero_interorbit_leakage,QuadConduit.RackOrbit.bcnw_q57_sharpness_2_eq_1_plus_1,QuadConduit.RackOrbit.derived_rack_depth_separates_from_mpl}
+\uses{thm:bp-rack-kink}
+\leanok
+Arbitrary braid words $w \in B_m$ preserve orbit-closed subsets with zero leakage; BCNW Q5.7 depth $2=1+1$ is sharp; irretractable $\mathrm{ybe4R}$ ($\mathrm{mpl}=\infty$) has trivial Soloviev derived rack.
+\end{theorem}
+
+\begin{theorem}[Synthetic Capacity, Lov{\'a}sz $C_5$ Superadditivity, and BSST Boost]
+\label{thm:bp-capacity}
+\lean{QuadConduit.Capacity.synthetic_conduit_beats_circular_cable,QuadConduit.Capacity.lovasz_c5_zero_error_superadditivity,QuadConduit.Capacity.bsst_depolarizing_quadratic_advantage,QuadConduit.Capacity.bsst_quadirectional_and_4qubit_boosts}
+\uses{thm:bp-thue,thm:bp-bbh-hinge,thm:bp-braid-shield}
+\leanok
+$512$-channel density beats $21$-wire circular cables; $\alpha(C_5)=2$ yet $\alpha(C_5 \boxtimes C_5) \ge 5$; $(d^2-1)=(d+1)(d-1)$.
+\end{theorem}

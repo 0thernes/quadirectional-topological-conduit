@@ -1,0 +1,45 @@
+# Informational Release & Provenance Workflow (Build Standard v1.2.0 A11, B35, B37, B38)
+name: Release Checksums, Security Audit & Provenance
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  security-and-checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Report-only secret & dependency security scan (gitleaks / cargo audit / osv-scanner)
+        continue-on-error: true
+        run: |
+          uv run python scripts/check_readme_axioms.py
+          cargo clippy --manifest-path engines/rust_certifier/Cargo.toml --all-targets -- -D warnings
+          if command -v cargo-audit >/dev/null 2>&1; then cargo audit --file engines/rust_certifier/Cargo.lock; fi
+          if command -v gitleaks >/dev/null 2>&1; then gitleaks detect --no-git --source .; fi
+          if command -v osv-scanner >/dev/null 2>&1; then osv-scanner scan --lockfile engines/rust_certifier/Cargo.lock; fi
+      - name: Verify dataset and repository SHA-256 manifests
+        run: uv run python scripts/verify_hashes.py
+      - name: Generate release SHA256SUMS
+        run: |
+          sha256sum dist/Donahue_2026_quadirectional_topological_conduit.pdf \
+                    dist/arxiv_submission.tar.gz \
+                    dist/AXIOMS.txt \
+                    dist/six_kernel_report.json > dist/SHA256SUMS
+          cat dist/SHA256SUMS
+      - name: Generate SLSA build provenance attestation
+        if: github.event_name == 'push'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_quadirectional_topological_conduit.pdf
+            dist/arxiv_submission.tar.gz
+            dist/SHA256SUMS

@@ -1,0 +1,346 @@
+{
+  "verified": [
+    {
+      "key": "Graham1998",
+      "doi": "10.1016/S0012-365X(97)00050-2",
+      "title": "Dense packings of congruent circles in a circle",
+      "authors": [
+        "R.L. Graham",
+        "B.D. Lubachevsky",
+        "K.J. Nurmela",
+        "P.R.J. \u00d6sterg\u00e5rd"
+      ],
+      "journal": "Discrete Mathematics",
+      "volume": "181",
+      "pages": "139-154",
+      "year": 1998,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Bonatto2021",
+      "doi": "10.1016/j.jalgebra.2020.09.026",
+      "title": "Quandles with orbit series conditions",
+      "authors": [
+        "M. Bonatto",
+        "A. Crans",
+        "T. Nasybullov",
+        "G. Whitney"
+      ],
+      "journal": "Journal of Algebra",
+      "volume": "567",
+      "pages": "284-309",
+      "year": 2021,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Benalcazar2017",
+      "doi": "10.1126/science.aah6442",
+      "title": "Quantized electric multipole insulators",
+      "authors": [
+        "Wladimir A. Benalcazar",
+        "B. Andrei Bernevig",
+        "Taylor L. Hughes"
+      ],
+      "journal": "Science",
+      "volume": "357",
+      "pages": "61-66",
+      "year": 2017,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Polya1961",
+      "doi": "10.1112/plms/s3-11.1.419",
+      "title": "On the Eigenvalues of Vibrating Membranes\n                    <sup>\u2020</sup>",
+      "authors": [
+        "G. P\u00f3lya"
+      ],
+      "journal": "Proceedings of the London Mathematical Society",
+      "volume": "s3-11",
+      "pages": "419-433",
+      "year": 1961,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Filonov2023",
+      "doi": "10.1007/s00222-023-01198-1",
+      "title": "P\u00f3lya\u2019s conjecture for Euclidean balls",
+      "authors": [
+        "Nikolay Filonov",
+        "Michael Levitin",
+        "Iosif Polterovich",
+        "David A. Sher"
+      ],
+      "journal": "Inventiones mathematicae",
+      "volume": "234",
+      "pages": "129-169",
+      "year": 2023,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Lovasz1979",
+      "doi": "10.1109/TIT.1979.1055985",
+      "title": "On the Shannon capacity of a graph",
+      "authors": [
+        "L. Lovasz"
+      ],
+      "journal": "IEEE Transactions on Information Theory",
+      "volume": "25",
+      "pages": "1-7",
+      "year": 1979,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Shannon1956",
+      "doi": "10.1109/TIT.1956.1056798",
+      "title": "The zero error capacity of a noisy channel",
+      "authors": [
+        "C. Shannon"
+      ],
+      "journal": "IEEE Transactions on Information Theory",
+      "volume": "2",
+      "pages": "8-19",
+      "year": 1956,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Bennett2002",
+      "doi": "10.1109/TIT.2002.802612",
+      "title": "Entanglement-assisted capacity of a quantum channel and the reverse Shannon theorem",
+      "authors": [
+        "C.H. Bennett",
+        "P.W. Shor",
+        "J.A. Smolin",
+        "A.V. Thapliyal"
+      ],
+      "journal": "IEEE Transactions on Information Theory",
+      "volume": "48",
+      "pages": "2637-2655",
+      "year": 2002,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Rump2005",
+      "doi": "10.1016/j.aim.2004.03.019",
+      "title": "A decomposition theorem for square-free unitary solutions of the quantum Yang-Baxter equation",
+      "authors": [
+        "Wolfgang Rump"
+      ],
+      "journal": "Advances in Mathematics",
+      "volume": "193",
+      "pages": "40-55",
+      "year": 2005,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Soloviev2000",
+      "doi": "10.4310/MRL.2000.v7.n5.a4",
+      "title": "Non-unitary set-theoretical solutions to the Quantum Yang-Baxter Equation",
+      "authors": [
+        "Alexander Soloviev"
+      ],
+      "journal": "Mathematical Research Letters",
+      "volume": "7",
+      "pages": "577-596",
+      "year": 2000,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Rechtsman2013",
+      "doi": "10.1038/nature12066",
+      "title": "Photonic Floquet topological insulators",
+      "authors": [
+        "Mikael C. Rechtsman",
+        "Julia M. Zeuner",
+        "Yonatan Plotnik",
+        "Yaakov Lumer",
+        "Daniel Podolsky",
+        "Felix Dreisow"
+      ],
+      "journal": "Nature",
+      "volume": "496",
+      "pages": "196-200",
+      "year": 2013,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Yuan2018",
+      "doi": "10.1364/OPTICA.5.001396",
+      "title": "Synthetic dimension in photonics",
+      "authors": [
+        "Luqi Yuan",
+        "Qian Lin",
+        "Meng Xiao",
+        "Shanhui Fan"
+      ],
+      "journal": "Optica",
+      "volume": "5",
+      "pages": "1396",
+      "year": 2018,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Lustig2019",
+      "doi": "10.1038/s41586-019-0943-7",
+      "title": "Photonic topological insulator in synthetic dimensions",
+      "authors": [
+        "Eran Lustig",
+        "Steffen Weimann",
+        "Yonatan Plotnik",
+        "Yaakov Lumer",
+        "Miguel A. Bandres",
+        "Alexander Szameit"
+      ],
+      "journal": "Nature",
+      "volume": "567",
+      "pages": "356-360",
+      "year": 2019,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Mittal2019",
+      "doi": "10.1038/s41566-019-0452-0",
+      "title": "Photonic quadrupole topological phases",
+      "authors": [
+        "Sunil Mittal",
+        "Venkata Vikram Orre",
+        "Guanyu Zhu",
+        "Maxim A. Gorlach",
+        "Alexander Poddubny",
+        "Mohammad Hafezi"
+      ],
+      "journal": "Nature Photonics",
+      "volume": "13",
+      "pages": "692-696",
+      "year": 2019,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Provost1980",
+      "doi": "10.1007/BF02193559",
+      "title": "Riemannian structure on manifolds of quantum states",
+      "authors": [
+        "J. P. Provost",
+        "G. Vallee"
+      ],
+      "journal": "Communications in Mathematical Physics",
+      "volume": "76",
+      "pages": "289-301",
+      "year": 1980,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Peterson2018",
+      "doi": "10.1038/nature25777",
+      "title": "A quantized microwave quadrupole insulator with topologically protected corner states",
+      "authors": [
+        "Christopher W. Peterson",
+        "Wladimir A. Benalcazar",
+        "Taylor L. Hughes",
+        "Gaurav Bahl"
+      ],
+      "journal": "Nature",
+      "volume": "555",
+      "pages": "346-350",
+      "year": 2018,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "SerraGarcia2018",
+      "doi": "10.1038/nature25156",
+      "title": "Observation of a phononic quadrupole topological insulator",
+      "authors": [
+        "Marc Serra-Garcia",
+        "Valerio Peri",
+        "Roman S\u00fcsstrunk",
+        "Osama R. Bilal",
+        "Tom Larsen",
+        "Luis Guillermo Villanueva"
+      ],
+      "journal": "Nature",
+      "volume": "555",
+      "pages": "342-345",
+      "year": 2018,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Poletti2014",
+      "doi": "10.1364/OE.22.023807",
+      "title": "Nested antiresonant nodeless hollow core fiber",
+      "authors": [
+        "Francesco Poletti"
+      ],
+      "journal": "Optics Express",
+      "volume": "22",
+      "pages": "23807",
+      "year": 2014,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Moura2021",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "journal": "Lecture Notes in Computer Science",
+      "volume": "",
+      "pages": "625-635",
+      "year": 2021,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "FennRourke1992",
+      "doi": "10.1142/S0218216592000203",
+      "title": "RACKS AND LINKS IN CODIMENSION TWO",
+      "authors": [
+        "ROGER FENN",
+        "COLIN ROURKE"
+      ],
+      "journal": "Journal of Knot Theory and Its Ramifications",
+      "volume": "01",
+      "pages": "343-406",
+      "year": 1992,
+      "retracted": false,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "Carter2003",
+      "doi": "10.1090/S0002-9947-03-03046-0",
+      "title": "Quandle cohomology and state-sum invariants of knotted curves and surfaces",
+      "authors": [
+        "J. Carter",
+        "Daniel Jelsovsky",
+        "Seiichi Kamada",
+        "Laurel Langford",
+        "Masahico Saito"
+      ],
+      "journal": "Transactions of the American Mathematical Society",
+      "volume": "355",
+      "pages": "3947-3989",
+      "year": 2003,
+      "retracted": false,
+      "status": "VERIFIED"
+    }
+  ],
+  "failed": []
+}

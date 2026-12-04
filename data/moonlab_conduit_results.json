@@ -1,0 +1,63 @@
+{
+  "tag": "numerical_approximation",
+  "engine": "tsotchke_moonlab_wasm_v1.2.1_node",
+  "honest_label": "Classical CPU state-vector simulator via vendored MIT Moonlab WASM; no quantum hardware; outside Lean trust base.",
+  "states_tested": 200,
+  "ybe4_max_braid_err": 0,
+  "q4sharp_max_braid_err": 0,
+  "tampered_control_max_err": 0.791340116766283,
+  "ybe4_dim_Z2_cocycle": 6,
+  "ybe4_cocycle_residual": 0,
+  "ybe4_max_bipartite_entropy_bits": 2,
+  "entropy_sweep": [
+    {
+      "theta": 0,
+      "vn_entropy_bits": 0
+    },
+    {
+      "theta": 0.3141592653589793,
+      "vn_entropy_bits": 0.12419325912360102
+    },
+    {
+      "theta": 0.6283185307179586,
+      "vn_entropy_bits": 0.3792254264362853
+    },
+    {
+      "theta": 0.9424777960769379,
+      "vn_entropy_bits": 0.6892807556905964
+    },
+    {
+      "theta": 1.2566370614359172,
+      "vn_entropy_bits": 1.0082241258389923
+    },
+    {
+      "theta": 1.5707963267948966,
+      "vn_entropy_bits": 1.3039991363422154
+    },
+    {
+      "theta": 1.8849555921538759,
+      "vn_entropy_bits": 1.5558894700415937
+    },
+    {
+      "theta": 2.199114857512855,
+      "vn_entropy_bits": 1.752915508148352
+    },
+    {
+      "theta": 2.5132741228718345,
+      "vn_entropy_bits": 1.891642558089365
+    },
+    {
+      "theta": 2.827433388230814,
+      "vn_entropy_bits": 1.9731954505558784
+    },
+    {
+      "theta": 3.141592653589793,
+      "vn_entropy_bits": 2
+    }
+  ],
+  "shielded_20step_orbit_retention": 0.9999999999999999,
+  "shielded_20step_leakage": 1.1102230246251565e-16,
+  "unshielded_circular_crosstalk_retention": 0.7718747458598616,
+  "unshielded_circular_crosstalk_leakage": 0.2281252541401384,
+  "all_passed": true
+}

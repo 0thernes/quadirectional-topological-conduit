@@ -1,0 +1,44 @@
+# quadirectional-topological-conduit — Full LLM Reference (`llms-full.txt`)
+
+- **Title:** Beyond Circles in Circles: Tropical Parent-State Dominance, Quadirectional Topological Hinge Conduits, and Quandle-Braided Synthetic-Dimension Quantum Transport
+- **Version:** `1.0.0` (December 3, 2026)
+- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`)
+- **Peer Review Status:** Preprint — **Not peer reviewed**. `0 / 1,900` grand external mega-atlas problems claimed retired.
+- **Licenses:** Apache-2.0 (code & Lean proofs), CC-BY-4.0 (manuscript, documentation & figures).
+
+## Formal Trust Base (Lean 4.35.0, Zero Mathlib, Zero `Classical.choice`)
+- **Files:** 11 `.lean` files (`2,143` lines, max `484` lines/file, 100% Palomar `module` headers, `autoImplicit = false`)
+- **Theorems:** `88` verified theorems (`54` audited in `dist/AXIOMS.txt`: `10` zero-axiom `[]`, `44` strictly inside `[propext, Quot.sound]`, `0` `Classical.choice`, `0` `sorry`)
+- **Six Independent Kernels (6/6 PASS):**
+  1. `lean.exe` v4.35.0 (`88` theorems)
+  2. `leanchecker.exe --fresh` (`Solution` + `QuadConduit`)
+  3. `leanchecker-paranoid.exe --fresh` (`Solution`)
+  4. `con-leche.exe --verified` (`58,465` decls)
+  5. `con-ron.exe --verified` (`58,465` decls)
+  6. `nanoda_bin.exe` (`59,905` decls, `0` TC errors)
+- **Negative Control:** Live tamper test (`0 = 1 := rfl`) rejected with `rc = 1`; Palomar statement-only `Challenge.lean` contract passes (`rc = 0`).
+
+## Main Theorems & Verified Empirical Outputs
+1. **Issue #113 Tropical Dominance (`QuadConduit/TropicalDominance.lean`):**
+   - `multistep_same_radius_dominance_all_k`: `A_b(Y) <= A_b(X)` implies exact `k`-step dominance for ALL `k >= 1` at fixed `b`.
+   - `cross_radius_dominance_refutation`: Minimal `n=2` integer refutation at `b' != b`; certified geometrically in safe Rust (`b=3.80 -> b'=0.20`, `max(A_Y - A_X) = -0.436421 rad`, `X` feasible min center dist `2.000002`, `Y` infeasible excess `+0.214584 rad`).
+   - `universal_multiradius_dominance`: Sufficient multi-radius rule (`D_Y <= D_X` + separation domination).
+   - C11 vs x86-64 ASM: `10,000` graphs + `5,000` multistep pairs + `1,002` rack tables = `0` mismatches; Clang-21 UBSan trap clean.
+   - Zig `0.17.1`: `O(n^2)` dominance pruning drops `64.50%` (`n=4`) -> `22.75%` (`n=6`) -> `3.50%` (`n=8`) -> `0.25%` (`n=10`) -> `0.00%` (`n=12`).
+2. **Packing, Pólya, PMD & Skin Depth (`QuadConduit/PackingAndPolya.lean`):**
+   - Thue ceiling `< 907/1000 < 1`; Packomania `n=21` density `76.12%` (`23.88%` void), `n=22: 74.35%`.
+   - Pólya square bound: disjoint unit-square inclusion proved for ALL `Λ`; counting verified `Λ <= 300` (Lean) and `Λ <= 10,000` (safe Rust, max ratio `0.776518 < pi/4`). General non-tiling Pólya remains open.
+   - Non-circular `3:2` PMD split: `13 < 25 < 40 < 45` (Lean), `+68.07%` vs `0.00%` disk/square (C++23 Helmholtz).
+   - Copper skin depth (`1 mm` wire): `0.652 um` @ `10 GHz` (`99.74%` dead metal), `0.206 um` @ `100 GHz` (`99.92%` dead metal).
+3. **BBH Quadrupole Hinge Conduit (`QuadConduit/BBHQuadrupole.lean`):**
+   - Exact `Z[i]` Clifford algebra, chiral symmetry, bulk gap `E^2 >= 2(λ-γ)^2 S^2`, exact quadrant zero-energy hinge mode, `∀ N >= 3, N^2 < 4^(N-1)`, exact `4x4` unitary non-reciprocal zero-backscattering circulator `S_quad`.
+   - C++23 ED (`numerical_approximation`): isolation `45.71 -> 69.80 -> 93.88 dB` (`N=4,6,8`, `r=0.25`; `+57.76 dB` over `1/N^2`); `K=200` disorder `200/200` protected `<1e-2` for `W <= 0.2λ` (`196/200` at `0.4λ`, `168/200` at `0.6λ`).
+   - Eshkol LLVM: `dΔ/dr = -2√2`, `dξ/dr: 1.852 -> 16.111`, `dS_L4/dθ(π) = 9.18e-17`.
+   - QGTL C11: `120/120` braided pairs orthogonal (`0.000`), geodesic `g_tt = 0.25 ± 6.86e-9`, BBH `g_rr` peak `17.3195` at `r=1.0000` (`1,997.89x` over `r=0.20`).
+4. **Rack Kink-Orbit Shielding (`QuadConduit/RackKinkOrbit.lean`):**
+   - Universal kink automorphism (`0` axioms, all racks), kink-orbit fibre subrack closure vs `Fin 4 -> Fin 2` naive fibre failure, arbitrary braid word zero inter-orbit leakage (`0` axioms), BCNW Q5.7 depth sharpness `2 = 1 + 1`, `ybe4R` (`mpl = ∞`) trivial Soloviev derived rack.
+   - Zig exhaustive order-4 rack census: `331,776` tables -> `114` labeled racks (`36` quandles, `78` non-idempotent), `114/114` kink invariance, depth histogram `[8, 65, 41, 0, 0]`.
+   - Moonlab WASM (`numerical_approximation`): `200` 6-qubit states (`0.000` YBE err vs `0.7913` tampered), `dim Z^2_YB = 6`, `2.0000`-bit entanglement at `θ=π`, 20-step 6-qubit orbit shielding `100.0000%` (`1.11e-16` leak) vs `77.19%` circular crosstalk.
+5. **Capacity, Unfabricated Blueprints & QRNG Null (`QuadConduit/SyntheticCapacity.lean`):**
+   - `512` channels (`32 um` `Si3N4/TFLN` prism, `12.8 Tbps`, `12,500 Tbps/mm^2` unfabricated design spec); Lovász `C_5` superadditivity; BSST boost `3x, 5x, 17x`.
+   - Pre-registered QRNG vs PRNG (`PREREGISTRATION.md` + Deviation D1 in `DEVIATIONS.md`): `NULL_CONFIRMED`, `p_Holm = 1.000`.

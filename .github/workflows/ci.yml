@@ -1,0 +1,40 @@
+# Informational CI workflow (Build Standard v1.2.0 Rules R1-R3: no branch protection, no required-status gates)
+name: Verify Quadirectional Topological Conduit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-python-and-rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Check verbatim README axioms against dist/AXIOMS.txt
+        run: uv run python scripts/check_readme_axioms.py
+      - name: Verify SHA-256 manifest integrity
+        run: uv run python scripts/verify_hashes.py
+      - name: Run full verification & differential pytest suite
+        run: uv run --with pytest --with pyyaml --with jsonschema pytest -v
+      - name: Rust clippy strict check (#![forbid(unsafe_code)])
+        run: cargo clippy --manifest-path engines/rust_certifier/Cargo.toml --all-targets -- -D warnings
+
+  verify-lean-and-c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & run C11 tropical oracle with UBSan
+        run: |
+          clang -std=c11 -O1 -g -fsanitize=undefined -fsanitize-trap=undefined -DNO_ASM_ORACLE engines/c_oracle/tropical_oracle.c -o /tmp/oracle_ubsan
+          /tmp/oracle_ubsan
+      - name: Install elan and verify Lean 4.35.0 proofs
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean && lake build && lake env lean VerifyAxioms.lean

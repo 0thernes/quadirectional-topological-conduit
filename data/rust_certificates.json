@@ -1,0 +1,44 @@
+{
+  "engine": "rust_certifier_1.94.1_forbid_unsafe",
+  "euclidean_cross_radius_counterexample": {
+    "boundary_radius_b": 3.800000,
+    "interior_radius_b_prime": 0.200000,
+    "parent_X_radii": [2.400000, 2.400000],
+    "parent_Y_radii": [1.820000, 1.820000],
+    "dX_min_rad": 0.859550862608,
+    "dY_min_rad": 1.163412970798,
+    "max_AY_minus_AX_at_b_rad": -0.436420617487,
+    "strict_one_step_and_all_k_same_radius_dominance_at_b": true,
+    "X_feasible_at_b_prime": true,
+    "X_3disk_witness_min_center_dist": 2.000002181744,
+    "X_angle_margin_at_b_prime_rad": 5.423634444570,
+    "Y_infeasible_at_b_prime": true,
+    "Y_angle_cycle_excess_rad": 0.214584403009
+  },
+  "polya_square_verification": {
+    "max_lambda_checked": 10000,
+    "violations": 0,
+    "max_N_over_Lambda": 0.776517884754,
+    "max_ratio_attained_at_Lambda": 9701,
+    "weyl_limit_pi_over_4": 0.785398163397
+  },
+  "rack_and_ybe_certification": {
+    "ybe4_irretractable_and_trivial_derived_rack_ok": true,
+    "order3_total_racks_labeled": 13,
+    "order3_total_quandles_labeled": 5
+  },
+  "circle_in_circle_deficits": [
+    {"n": 2, "R_n": 2.0000000000, "proved_optimal": true, "density_eta": 0.50000000, "dead_void_pct": 50.0000},
+    {"n": 3, "R_n": 2.1547005384, "proved_optimal": true, "density_eta": 0.64617093, "dead_void_pct": 35.3829},
+    {"n": 4, "R_n": 2.4142135624, "proved_optimal": true, "density_eta": 0.68629150, "dead_void_pct": 31.3708},
+    {"n": 5, "R_n": 2.7013016167, "proved_optimal": true, "density_eta": 0.68521024, "dead_void_pct": 31.4790},
+    {"n": 6, "R_n": 3.0000000000, "proved_optimal": true, "density_eta": 0.66666667, "dead_void_pct": 33.3333},
+    {"n": 7, "R_n": 3.0000000000, "proved_optimal": true, "density_eta": 0.77777778, "dead_void_pct": 22.2222},
+    {"n": 10, "R_n": 3.8130256314, "proved_optimal": true, "density_eta": 0.68779743, "dead_void_pct": 31.2203},
+    {"n": 14, "R_n": 4.3284285546, "proved_optimal": true, "density_eta": 0.74725276, "dead_void_pct": 25.2747},
+    {"n": 19, "R_n": 4.8637033052, "proved_optimal": true, "density_eta": 0.80319214, "dead_void_pct": 19.6808},
+    {"n": 21, "R_n": 5.2523165031, "proved_optimal": false, "density_eta": 0.76123284, "dead_void_pct": 23.8767},
+    {"n": 22, "R_n": 5.4397189591, "proved_optimal": false, "density_eta": 0.74348080, "dead_void_pct": 25.6519},
+    {"n": 30, "R_n": 6.1977410862, "proved_optimal": false, "density_eta": 0.78100605, "dead_void_pct": 21.8994}
+  ]
+}

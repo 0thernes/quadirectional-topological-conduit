@@ -1,0 +1,16 @@
+{
+  "differential_graphs_tested": 10000,
+  "differential_mismatches_c_vs_asm": 0,
+  "feasible_graphs_found": 5115,
+  "multistep_dominance_pairs_tested": 5000,
+  "multistep_dominance_violations": 0,
+  "cross_radius_cx_X_feasible": 1,
+  "cross_radius_cx_Y_feasible": 0,
+  "cross_radius_cx_Y_diag0": 1,
+  "rack_kink_tables_tested": 1002,
+  "rack_kink_mismatches_c_vs_asm": 0,
+  "benchmark_n16_closures": 25000,
+  "benchmark_c11_ms": 17.00,
+  "benchmark_x64_asm_ms": 30.00,
+  "sink_checksum": 3452504150000
+}

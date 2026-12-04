@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0.
+standard: "1.2.0"
+name: "quadirectional-topological-conduit"
+description: "Beyond Circles in Circles: Constructive zero-Mathlib Lean 4.35.0 formalization (88 theorems across 6 independent kernels) and polyglot verification of tropical multistep dominance, quadirectional BBH topological hinge conduits, and quandle-braided synthetic-dimension quantum transport."
+owner: "Alexander Stephen Donahue"
+year: "2026"
+project_type: research
+stack: [python, rust, c-cpp, zig, other]
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: true
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: done, evidence: "README.md badge ribbon"}
+  A03: {status: done, evidence: "README.md Quickstart + REPLICATION.md"}
+  A04: {status: done, evidence: "README.md + examples/quickstart_demo.py"}
+  A05: {status: done, evidence: "docs/media/fig1..fig4.png"}
+  A06: {status: done, evidence: "LICENSE (Apache-2.0) + LICENSE-DOCS (CC-BY-4.0)"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION (1.0.0) + CITATION.cff + CHANGELOG.md + unsigned git tag v1.0.0"}
+  A09: {status: done, evidence: "tests/test_quad_conduit_suite.py"}
+  A10: {status: done, evidence: ".github/workflows/ci.yml (informational on push)"}
+  A11: {status: done, evidence: ".github/workflows/release.yml (tags: v*) + dist/ frozen release artifacts + unsigned tag v1.0.0"}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: done, evidence: ".gitattributes + .editorconfig"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: done, evidence: "SUPPORT.md"}
+  A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/{bug,feature,question,config}.yml (no PR template)"}
+  A19: {status: partial, note: "Local metadata complete in repo.yaml and CITATION.cff; GitHub remote About awaits remote push outside local proxy TLS constraint"}
+  A20: {status: done, evidence: "docs/ architecture, benchmarks, build-standard, configuration, faq-glossary, operations, run-log, threat-model, reviews"}
+  A21: {status: done, evidence: "docs/adr/0001..0004"}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done, evidence: "Clean history on main with Alexander Stephen Donahue <0_0@0thernes.art>"}
+  A24: {status: done, evidence: "Zero secrets, build caches ignored, large Solution.export excluded"}
+  A25: {status: done, evidence: ".github/workflows/ci.yml (ubuntu-latest + windows-latest informational matrix)"}
+  A26: {status: done, evidence: "docs/media/social-preview.png (1280x640)"}
+  A27: {status: n/a, note: "Offline archival white-paper PDF and local bundle; no hosted Pages site deployed"}
+  A28: {status: done, evidence: "lean/lakefile.toml + engines/rust_certifier/Cargo.toml"}
+  A29: {status: done, evidence: "ROADMAP.md"}
+  A30: {status: done, evidence: ".github/labels.tsv (exact 10 finding classes)"}
+  A31: {status: done, evidence: "scripts/dev.ps1 + scripts/dev.sh + Makefile + justfile"}
+  A32: {status: done, evidence: "AGENTS.md + CLAUDE.md + GEMINI.md + .cursor/rules/build-standard.mdc + llms.txt + llms-full.txt"}
+  A33: {status: done, evidence: "docs/configuration.md"}
+  A34: {status: n/a, note: "Batch formal verification and physics computation CLI; no long-running service"}
+  A35: {status: done, evidence: "Primary repo on Z: Dev Drive + 11-format archival export on I: SSD + SHA-256 manifests"}
+  A36: {status: n/a, note: "Not a deployed service (flags.deployed: false)"}
+  A37: {status: done, evidence: "docs/benchmarks.md (C11 vs x64 ASM + 6-kernel wall-clock budgets)"}
+  A38: {status: n/a, note: "No GUI/web UI (flags.ui: false); all 4 figures use Okabe-Ito colorblind-safe palettes"}
+  A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md (vendored MIT Moonlab & QGTL + external toolchains)"}
+  A40: {status: n/a, note: "No runtime AI model calls in repository code (flags.ai: false)"}
+  A41: {status: done, evidence: "CHANGELOG.md + ERRATA.md + DEVIATIONS.md"}
+  A42: {status: done, evidence: "README.md Epistemic Boundaries & Maintenance Status section"}
+  A43: {status: done, evidence: "examples/quickstart_demo.py"}
+  A44: {status: done, evidence: "docs/faq.md + docs/glossary.md + docs/faq-glossary.md"}
+  A45: {status: n/a, note: "Zero personal data collected, stored, or processed (flags.personal_data: false)"}
+  B01: {status: done, evidence: "REPLICATION.md + clean-room arXiv tarball verified"}
+  B02: {status: done, evidence: "lean/lean-toolchain (v4.35.0) + engines/rust_certifier/Cargo.lock"}
+  B03: {status: done, evidence: "Deterministic witness generation, fixed RNG seeds, deterministic Lean/data outputs"}
+  B04: {status: done, evidence: "CLAIMS.md"}
+  B05: {status: done, evidence: "tests/test_quad_conduit_suite.py (test_b05_*)"}
+  B06: {status: done, evidence: "tests/test_quad_conduit_suite.py (test_b06_*) + live Lean negative tamper test"}
+  B07: {status: done, evidence: "tests/test_quad_conduit_suite.py (test_b07_regression_*)"}
+  B08: {status: done, evidence: "tests/test_quad_conduit_suite.py (test_b08_*) + dist/AXIOMS.txt"}
+  B09: {status: done, evidence: "lean/Challenge.lean <-> lean/Solution.lean + lean/comparator.json"}
+  B10: {status: done, evidence: "tests/test_quad_conduit_suite.py (test_b10_randomized_tropical_and_rack_properties)"}
+  B11: {status: done, evidence: "C11 == x86-64 ASM == Rust == Zig == C++23 == Eshkol == Moonlab == QGTL == 6 Lean kernels"}
+  B12: {status: done, evidence: "ISO C11 oracle + Python exact reference evaluators"}
+  B13: {status: done, evidence: "Live Lean kernel negative tamper test + AdversarialTests.lean (6 refutations) + Moonlab tampered control"}
+  B14: {status: done, evidence: "Tropical gauge-shift invariance & braid-word orbit closure metamorphic relations verified"}
+  B15: {status: n/a, note: "Deterministic bounded random fuzzing runs in tropical_oracle.exe (10,000 graphs, 5,000 pairs) and pytest; continuous libFuzzer harness not required for closed batch solvers"}
+  B16: {status: done, evidence: "LLVM-21 Clang -fsanitize=undefined -fsanitize-trap=undefined PASS + -Wall -Wextra -Werror + Rust #![forbid(unsafe_code)]"}
+  B17: {status: done, evidence: "cargo clippy --all-targets -- -D warnings + scripts/verify_lean_six_kernels.py static scan + check_readme_axioms.py"}
+  B18: {status: done, evidence: "Lean 4 dependent type checker (autoImplicit=false) + Rust/Zig/C++23 strict types"}
+  B19: {status: n/a, note: "Core solvers are single-threaded deterministic; con-leche/con-ron verified deterministic under parallel replay"}
+  B20: {status: done, evidence: "Exact RREF cocycle residual 0.0, Moonlab 1.11e-16 leakage, QGTL g_tt err 6.86e-9, Eshkol stationary derivative 9.18e-17"}
+  B21: {status: done, evidence: "test_b06_* + live Lean tamper rejection + Moonlab tampered control (0.7913)"}
+  B22: {status: done, evidence: "88 Lean 4.35.0 theorems verified across 6 independent kernels (54 audited, 0 Classical.choice)"}
+  B23: {status: n/a, note: "Full deductive verification in Lean 4.35.0 + exhaustive Zig/Rust enumeration used rather than TLA+/Alloy"}
+  B24: {status: done, evidence: "Lean 4.35.0 + con-leche --verified (formally proved soundness theorem)"}
+  B25: {status: n/a, note: "Bounded exhaustive verification performed via Zig order-4 rack census (331,776 tables) and Rust Polya check (Lambda <= 10,000) rather than Kani/CBMC"}
+  B26: {status: done, evidence: "docs/benchmarks.md (C11 vs x64 ASM 25,000 closures + 6-kernel wall-clock timings)"}
+  B27: {status: done, evidence: "dist/six_kernel_report.json + docs/benchmarks.md"}
+  B28: {status: done, evidence: "PREREGISTRATION.md Experiment 3 (40 paired trials, Arm A deterministic vs Arm B OS-CSPRNG)"}
+  B29: {status: done, evidence: "Exact 10,000-resample paired sign-flip permutation test in data/qrng_benchmark_results.json"}
+  B30: {status: done, evidence: "Bootstrap 95% CIs, Cohen's d, Cliff's delta in data/qrng_benchmark_results.json"}
+  B31: {status: done, evidence: "Holm-Bonferroni correction across raw and log1p endpoints"}
+  B32: {status: done, evidence: "PREREGISTRATION.md committed at f27ac8c strictly prior to empirical/quantum runs + DEVIATIONS.md D1"}
+  B33: {status: n/a, note: "No ML training/fine-tuning (flags.ml: false)"}
+  B34: {status: n/a, note: "No runtime AI model inference (flags.ai: false); 21/21 DOIs live-verified via Crossref API"}
+  B35: {status: done, evidence: ".github/workflows/release.yml (report-only gitleaks/cargo audit/osv-scanner) + SECURITY.md"}
+  B36: {status: done, evidence: "docs/threat-model.md"}
+  B37: {status: done, evidence: ".github/workflows/release.yml (SHA256SUMS) + MANIFEST.sha256 + scripts/verify_hashes.py"}
+  B38: {status: done, evidence: ".github/workflows/release.yml (attest-build-provenance) + formalization.yaml + dist/six_kernel_report.json + blueprint/"}
+  B39: {status: done, evidence: "data/MANIFEST.sha256 + MANIFEST.sha256 covering all data/*.json and data/*.txt"}
+  B40: {status: done, evidence: "docs/reviews/HARDENING_CYCLE_{1,2,3}.md + TEN_PASS_REVIEW.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md + paper Section 7.1"}
+  B42: {status: done, evidence: "FALSIFIABILITY.md"}
+  B43: {status: done, evidence: "REPLICATION.md"}
+  B44: {status: done, evidence: "6 independent Lean kernel implementations + clean-room arXiv tarball compile"}
+  B45: {status: done, evidence: "docs/reviews/TEN_PASS_REVIEW.md + 3 full hardening cycles (external peer review pending)"}

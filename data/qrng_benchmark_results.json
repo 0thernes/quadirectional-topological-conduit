@@ -1,0 +1,93 @@
+{
+  "tag": "numerical_approximation",
+  "preregistered": true,
+  "deviation_D1_note": "Strict pre-registered target_energy=20.6 fell below the exact discrete global minimum 20.9153846154 (all 80/80 trials converged to exact global min; p_Holm=1.0). Deviation D1 sets target_energy=20.92 (documented in DEVIATIONS.md) so steps-to-optimum is genuinely non-saturated across all N=40 paired trials.",
+  "N_paired": 40,
+  "max_steps": 40000,
+  "strict_preregistered_target_20_6": {
+    "arm_A_mean_energy": 20.915384615384603,
+    "arm_B_mean_energy": 20.915384615384603,
+    "arm_A_hits": 0,
+    "arm_B_hits": 0,
+    "p_holm_both_endpoints": 1.0
+  },
+  "arm_A_deterministic": {
+    "mean_raw_energy": 20.915384615384603,
+    "mean_raw_steps": 1069.45,
+    "mean_log1p_steps": 6.491093177818949,
+    "hit_target_count": 40
+  },
+  "arm_B_os_csprng": {
+    "mean_raw_energy": 20.915384615384603,
+    "mean_raw_steps": 1178.55,
+    "mean_log1p_steps": 6.608577023198279,
+    "hit_target_count": 40,
+    "seeds_hex": [
+      "3dfff0c2f24f1b73",
+      "5ce4cc1ec48a15c6",
+      "326ba026d8e256a0",
+      "f3a74ef4403d7e3e",
+      "5f3baaa9a8c4d66c",
+      "30a7a8e6f263a951",
+      "33747cdaaccb3865",
+      "6a26be5bca684855",
+      "4f57cb1829a13000",
+      "50f0ddae5adc290a",
+      "1f7411be77a81905",
+      "62b3cee2d208e560",
+      "924b8fae2066dc05",
+      "034b15373a6e152a",
+      "04a09d8ba855ecfd",
+      "1e36dbc8cb36a3ff",
+      "f3ec508787929e19",
+      "7f62f26f2d3bea9e",
+      "1be3c2a7f5a46399",
+      "975eaca2ad2f2b46",
+      "e56dbffa4efe189c",
+      "90525f7106f70bd4",
+      "302bc8c8f37b2cff",
+      "b999132bdf5b620b",
+      "f986be804c7ea649",
+      "bba858c8d5778885",
+      "aec802a7b0b50865",
+      "e771245ecaf551d0",
+      "10ef521a71cce0fa",
+      "17125389b2c5cb4b",
+      "0c257ad9ee5d8f64",
+      "f99c5f517c4be7a9",
+      "813d9eca823f8af8",
+      "261c8136492c176e",
+      "54b48582e1319ff0",
+      "fb77b5a2199422de",
+      "0cff41e6af105524",
+      "5d9bfd65b0a68a6b",
+      "9f1d9a13a99b96b1",
+      "d875bf7575837e95"
+    ]
+  },
+  "statistics": {
+    "raw_steps": {
+      "mean_diff_B_minus_A": 109.1,
+      "p_perm_two_sided": 0.7525247475252475,
+      "p_holm": 1.0,
+      "cohens_d": 0.053857651296093136,
+      "cliffs_delta": 0.108125,
+      "bootstrap_95ci": [
+        -497.625,
+        736.325
+      ]
+    },
+    "log1p_steps": {
+      "mean_diff_B_minus_A": 0.11748384537933017,
+      "p_perm_two_sided": 0.587041295870413,
+      "p_holm": 1.0,
+      "cohens_d": 0.08731190483273167,
+      "cliffs_delta": 0.108125,
+      "bootstrap_95ci": [
+        -0.2996235310978589,
+        0.5165986805349614
+      ]
+    },
+    "verdict": "NULL_CONFIRMED"
+  }
+}

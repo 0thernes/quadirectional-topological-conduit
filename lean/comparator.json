@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "permitted_axioms": ["propext", "Quot.sound"],
+  "theorems": [
+    "QuadConduit.Challenge.tropical_feasibility_contract",
+    "QuadConduit.Challenge.multistep_same_radius_dominance_contract",
+    "QuadConduit.Challenge.cross_radius_dominance_refutation_contract",
+    "QuadConduit.Challenge.polya_and_noncircular_pmd_contract",
+    "QuadConduit.Challenge.bbh_clifford_and_gap_contract",
+    "QuadConduit.Challenge.bbh_hinge_mode_and_isolation_contract",
+    "QuadConduit.Challenge.quadirectional_scattering_contract",
+    "QuadConduit.Challenge.rack_kink_orbit_fibre_contract",
+    "QuadConduit.Challenge.braid_word_shielding_contract",
+    "QuadConduit.Challenge.rack_sharpness_and_mpl_separation_contract",
+    "QuadConduit.Challenge.zero_error_superadditivity_and_bsst_contract"
+  ]
+}
