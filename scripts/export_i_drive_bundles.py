@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue.
-"""
+r"""
 Export the complete 11-format White Paper Archival Bundle to:
   I:\White Papers\Quadirectional Topological Conduit\
 and the Build Standard v1.2.0 Checklist Audit Archive to:
